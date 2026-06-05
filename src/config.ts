@@ -1,2 +1,2 @@
 export const API_URL =
-  "https://hagen-production.up.railway.app";
+  "https://app.letrend.se";
