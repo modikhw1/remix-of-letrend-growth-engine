@@ -27,8 +27,12 @@ const Footer = () => (
           <p className="mt-1">{global.footer.email}</p>
         </div>
       </div>
-      <div className="mt-10 border-t border-white/20 pt-6 text-center text-xs opacity-50">
-        © {new Date().getFullYear()} LeTrend. Alla rättigheter förbehållna.
+      <div className="mt-10 flex flex-col items-center gap-3 border-t border-white/20 pt-6 text-xs md:flex-row md:justify-between">
+        <span className="opacity-50">© {new Date().getFullYear()} LeTrend. Alla rättigheter förbehållna.</span>
+        <div className="flex gap-5">
+          <Link to="/villkor" className="opacity-70 hover:opacity-100 transition-opacity">Användarvillkor</Link>
+          <Link to="/integritetspolicy" className="opacity-70 hover:opacity-100 transition-opacity">Integritetspolicy</Link>
+        </div>
       </div>
     </div>
   </footer>

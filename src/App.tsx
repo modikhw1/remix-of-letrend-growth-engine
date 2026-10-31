@@ -12,6 +12,7 @@ import About from "./pages/About";
 import GetStarted from "./pages/GetStarted";
 import NotFound from "./pages/NotFound";
 import DemoLanding from "./pages/DemoLanding";
+import Legal from "./pages/Legal";
 import ScrollToTop from "./components/ScrollToTop";
 
 
@@ -34,6 +35,10 @@ const App = () => (
           <Route path="/kom-igang" element={<GetStarted />} />
           <Route path="/priser" element={<Index />} />
           <Route path="/d/:token" element={<DemoLanding />} />
+          <Route path="/villkor" element={<Legal key="terms-sv" doc="terms" defaultLang="sv" />} />
+          <Route path="/integritetspolicy" element={<Legal key="privacy-sv" doc="privacy" defaultLang="sv" />} />
+          <Route path="/terms" element={<Legal key="terms-en" doc="terms" defaultLang="en" />} />
+          <Route path="/privacy" element={<Legal key="privacy-en" doc="privacy" defaultLang="en" />} />
 
           <Route path="*" element={<NotFound />} />
         </Routes>
