@@ -18,10 +18,14 @@ export interface LegalDoc {
 
 export const company = {
   name: "LeTrend AB",
-  orgNr: "559412-1208",
+  // Bolaget är under bildning. Sätt organisationsnumret här när det är registrerat.
+  orgNr: null as string | null,
   city: "Uppsala",
   email: "hej@letrend.se",
 };
+
+const idSv = company.orgNr ? `org.nr ${company.orgNr}` : "under bildning";
+const idEn = company.orgNr ? `Swedish company reg. no. ${company.orgNr}` : "company in formation";
 
 const UPDATED_SV = "Senast uppdaterad 31 oktober 2026";
 const UPDATED_EN = "Last updated 31 October 2026";
@@ -30,7 +34,7 @@ export const privacy: Record<Lang, LegalDoc> = {
   sv: {
     title: "Integritetspolicy",
     updated: UPDATED_SV,
-    intro: `Den här policyn beskriver hur ${company.name} (org.nr ${company.orgNr}, ${company.city}) behandlar personuppgifter på webbplatsen letrend.se och i kundportalen app.letrend.se. ${company.name} är personuppgiftsansvarig.`,
+    intro: `Den här policyn beskriver hur ${company.name} (${idSv}, ${company.city}) behandlar personuppgifter på webbplatsen letrend.se och i kundportalen app.letrend.se. ${company.name} är personuppgiftsansvarig.`,
     sections: [
       {
         heading: "1. Vilka uppgifter vi samlar in",
@@ -125,7 +129,7 @@ export const privacy: Record<Lang, LegalDoc> = {
   en: {
     title: "Privacy Policy",
     updated: UPDATED_EN,
-    intro: `This policy describes how ${company.name} (Swedish company reg. no. ${company.orgNr}, ${company.city}, Sweden) processes personal data on the website letrend.se and in the customer portal app.letrend.se. ${company.name} is the data controller.`,
+    intro: `This policy describes how ${company.name} (${idEn}, ${company.city}, Sweden) processes personal data on the website letrend.se and in the customer portal app.letrend.se. ${company.name} is the data controller.`,
     sections: [
       {
         heading: "1. What we collect",
@@ -223,7 +227,7 @@ export const terms: Record<Lang, LegalDoc> = {
   sv: {
     title: "Användarvillkor",
     updated: UPDATED_SV,
-    intro: `Villkoren gäller för LeTrends tjänst, webbplatsen letrend.se och kundportalen app.letrend.se. Tjänsten tillhandahålls av ${company.name} (org.nr ${company.orgNr}, ${company.city}). Genom att använda tjänsten godkänner du villkoren.`,
+    intro: `Villkoren gäller för LeTrends tjänst, webbplatsen letrend.se och kundportalen app.letrend.se. Tjänsten tillhandahålls av ${company.name} (${idSv}, ${company.city}). Genom att använda tjänsten godkänner du villkoren.`,
     sections: [
       {
         heading: "1. Tjänsten",
@@ -297,7 +301,7 @@ export const terms: Record<Lang, LegalDoc> = {
   en: {
     title: "Terms of Service",
     updated: UPDATED_EN,
-    intro: `These terms apply to the LeTrend service, the website letrend.se and the customer portal app.letrend.se. The service is provided by ${company.name} (Swedish company reg. no. ${company.orgNr}, ${company.city}, Sweden). By using the service you accept these terms.`,
+    intro: `These terms apply to the LeTrend service, the website letrend.se and the customer portal app.letrend.se. The service is provided by ${company.name} (${idEn}, ${company.city}, Sweden). By using the service you accept these terms.`,
     sections: [
       {
         heading: "1. The service",
