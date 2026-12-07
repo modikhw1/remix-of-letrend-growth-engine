@@ -1,6 +1,7 @@
 import { site } from "@/content/site";
+import { photos } from "@/content/media";
 import { ButtonLink } from "./ui";
-import Reveal from "./Reveal";
+import { Photo } from "./Print";
 
 interface ClosingProps {
   title?: string;
@@ -9,29 +10,25 @@ interface ClosingProps {
 
 /** Avslutande band med huvud-CTA. Återanvänds på alla sidor. */
 const Closing = ({ title = site.closing.title, body = site.closing.body }: ClosingProps) => (
-  <section className="px-3 pb-3 sm:px-4 sm:pb-4">
-    <div className="on-dark grain relative overflow-hidden rounded-[32px] bg-espresso px-6 py-20 text-paper sm:px-12 sm:py-28">
-      <div
-        aria-hidden
-        className="pointer-events-none absolute -right-32 -top-40 h-[520px] w-[520px] rounded-full opacity-60 blur-3xl"
-        style={{ background: "radial-gradient(closest-side, hsl(var(--glow) / 0.55), transparent)" }}
-      />
-      <Reveal className="relative mx-auto max-w-3xl text-center">
+  <section className="on-dark overflow-hidden border-t border-white/10 bg-espresso text-paper">
+    <div className="wrap grid items-center gap-12 py-20 sm:py-24 lg:grid-cols-[1.25fr_0.75fr] lg:gap-20">
+      <div>
         <h2 className="t-display text-4xl sm:text-6xl">{title}</h2>
-        <p className="lede mx-auto mt-6 max-w-xl">{body}</p>
-        <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
+        <p className="lede mt-6 max-w-xl">{body}</p>
+        <div className="mt-9 flex flex-wrap items-center gap-3">
           <ButtonLink cta={site.cta.primary} variant="glow" size="lg" />
-          <ButtonLink cta={site.cta.secondary} variant="outline-light" size="lg" arrow={false} />
+          <ButtonLink cta={site.cta.secondary} variant="outline-light" size="lg" />
         </div>
-        <ul className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-paper/55">
-          {site.trust.map((t) => (
-            <li key={t} className="flex items-center gap-2">
-              <span className="h-1 w-1 rounded-full bg-glow" />
-              {t}
-            </li>
-          ))}
-        </ul>
-      </Reveal>
+        <p className="mt-7 text-sm text-paper/60">{site.trust.join(" · ")}</p>
+      </div>
+      <Photo
+        src={photos.barSkratt}
+        alt="Två personer skrattar, lutade över en bardisk"
+        ratio="aspect-[5/4]"
+        tilt={2.5}
+        tape
+        className="mx-auto w-full max-w-md lg:max-w-none"
+      />
     </div>
   </section>
 );

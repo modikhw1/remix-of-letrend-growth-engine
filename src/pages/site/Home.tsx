@@ -1,279 +1,226 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, ArrowUpRight, Check as CheckIcon } from "lucide-react";
 import Layout from "@/components/Layout";
 import Seo from "@/components/site/Seo";
 import { organizationLd } from "@/components/site/organizationLd";
-import Reveal from "@/components/site/Reveal";
 import Closing from "@/components/site/Closing";
 import FaqList from "@/components/site/FaqList";
 import CompareTable from "@/components/site/CompareTable";
+import { Note, Photo, Print, Sticker } from "@/components/site/Print";
 import { ButtonLink, Section, SectionHead, TextLink } from "@/components/site/ui";
-import ProductMock, { MockNu, SampleNote } from "@/components/product/mocks";
-import { ClipTile, PhoneFrame } from "@/components/product/frames";
+import ProductMock, { SampleNote } from "@/components/product/mocks";
+import ClipFrame from "@/components/viz/ClipFrame";
 import SceneStage from "@/components/viz/SceneStage";
 import ModulationDemo from "@/components/viz/ModulationDemo";
 import TrendLanes from "@/components/viz/TrendLanes";
 import CostBars from "@/components/viz/CostBars";
+import { useClipBeat } from "@/components/viz/useClipBeat";
 import { home } from "@/content/home";
 import { engine } from "@/content/engine";
 import { pricing } from "@/content/pricing";
 import { examples } from "@/content/examples";
-import { demo } from "@/content/demo";
+import { clips, cutouts, frames, images, photos } from "@/content/media";
 import { SITE_URL } from "@/config";
 import { cn } from "@/lib/utils";
 import { exampleImages } from "@/content/exampleImages";
 
-// ─── Hjälten ─────────────────────────────────────────────────────────────────
+// ─── Hjälten: klippet och er version, i takt ─────────────────────────────────
 
 const HeroVisual = () => {
   const m = home.modulation;
+  const box = useRef<HTMLDivElement | null>(null);
+  const video = useRef<HTMLVideoElement | null>(null);
+  const { beat } = useClipBeat(video, box, { beats: clips.bar.beats, duration: clips.bar.duration });
   return (
-    <div className="relative mx-auto flex w-full max-w-[560px] items-center justify-center pb-6 pt-4 lg:max-w-none">
-      <div
-        aria-hidden
-        className="pointer-events-none absolute left-1/2 top-1/2 h-[120%] w-[120%] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-70 blur-3xl"
-        style={{ background: "radial-gradient(closest-side, hsl(var(--glow) / 0.22), transparent 70%)" }}
-      />
-      {/* Referensen */}
-      <div className="relative z-0 hidden w-[30%] -rotate-6 translate-x-[14%] translate-y-6 sm:block">
-        <div className="rounded-[22px] bg-ink p-1.5 shadow-lift [container-type:inline-size]">
-          <SceneStage venue="source" beat={1} label={m.modes.source} alt={`${m.modes.source}: ${m.source.label}. ${m.source.caption}`} className="rounded-[17px]" />
+    <div ref={box} className="relative mx-auto w-full max-w-[520px] pb-10 pt-6 lg:max-w-none">
+      <div className="grid grid-cols-[1fr_0.86fr] items-start gap-4 sm:gap-6">
+        <div className="[container-type:inline-size]">
+          <Print tilt={-2.5} tape>
+            <ClipFrame ref={video} self={false} src={clips.bar.video} poster={clips.bar.poster} alt={`${m.source.label}: ${m.source.caption}`} />
+          </Print>
+<p className="mt-4 text-xs text-ink-3">{m.source.credit}</p>
         </div>
-        <p className="mt-2 text-center font-mono text-[0.625rem] uppercase tracking-[0.1em] text-ink-3">{m.source.label}</p>
-      </div>
-      {/* Planen i mobilen */}
-      <div className="relative z-10 w-[62%] sm:w-[42%]">
-        <PhoneFrame label={`LeTrend i mobilen: vad ${demo.business.name} ska filma nu`} className="max-w-none">
-          <MockNu />
-        </PhoneFrame>
-      </div>
-      {/* Er version */}
-      <div className="relative z-0 w-[36%] -translate-x-[12%] translate-y-10 rotate-6 sm:w-[30%] sm:-translate-x-[14%]">
-        <div className="rounded-[22px] bg-ink p-1.5 shadow-lift [container-type:inline-size]">
-          <SceneStage
-            venue="kafe"
-            beat={2}
-            subtitle={m.scripts[0]?.subtitles[2]}
-            label={m.modes.yours}
-            alt={`${m.modes.yours}: ${m.venues[0].caption}`}
-            className="rounded-[17px]"
-          />
+        <div className="mt-[22%] [container-type:inline-size]">
+          <Print tilt={3} delay={120}>
+            <SceneStage venue="kafe" beat={beat} subtitle={m.scripts[0]?.subtitles[beat]} alt={`${m.modes.yours}: ${m.venues[0].caption}`} className="rounded-none" />
+          </Print>
         </div>
-        <p className="mt-2 text-center font-mono text-[0.625rem] uppercase tracking-[0.1em] text-ink-3">{m.venues[0].label}</p>
       </div>
+      <Note className="absolute right-[2%] top-0 w-[38%] text-right sm:text-[1.75rem]" tilt={4}>
+        {home.hero.notes.yours}
+        <svg viewBox="0 0 40 46" aria-hidden className="ml-auto mr-6 mt-1 h-9 w-8" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M30 3C17 10 12 22 15 40" />
+          <path d="M6 31l9 10 8-11" />
+        </svg>
+      </Note>
+      <Note className="absolute bottom-0 left-[30%] sm:text-[1.75rem]" tilt={-4}>
+        {home.hero.notes.source}
+      </Note>
     </div>
   );
 };
 
 const Hero = () => (
-  <section className="relative overflow-hidden pb-10 pt-8 sm:pt-14">
-    <div
-      aria-hidden
-      className="pointer-events-none absolute inset-0 opacity-[0.5] [background-image:radial-gradient(hsl(var(--foreground)/0.09)_1px,transparent_1px)] [background-size:22px_22px] [mask-image:radial-gradient(ellipse_70%_60%_at_70%_30%,#000,transparent)]"
-    />
-    <div className="wrap relative grid items-center gap-10 lg:grid-cols-[1.02fr_0.98fr] lg:gap-6">
+  <section className="overflow-hidden pb-12 pt-8 sm:pt-14">
+    <div className="wrap grid items-center gap-10 lg:grid-cols-[1.08fr_0.92fr] lg:gap-14">
       <div>
-        <p className="eyebrow mb-5">{home.hero.eyebrow}</p>
+        <p className="eyebrow mb-4">{home.hero.eyebrow}</p>
         <h1 className="t-display text-[2.55rem] sm:text-6xl lg:text-[4.1rem]">{home.hero.title}</h1>
         <p className="lede mt-6 max-w-xl">{home.hero.lede}</p>
         <div className="mt-8 flex flex-wrap items-center gap-3">
-          {home.hero.primary && <ButtonLink cta={home.hero.primary} size="lg" />}
-          {home.hero.secondary && <ButtonLink cta={home.hero.secondary} variant="ghost" size="lg" arrow={false} />}
+          {home.hero.primary && <ButtonLink cta={home.hero.primary} variant="glow" size="lg" />}
+          {home.hero.secondary && <ButtonLink cta={home.hero.secondary} variant="ghost" size="lg" />}
         </div>
-        <ul className="mt-8 flex flex-wrap gap-2">
-          {home.hero.chips.map((c) => (
-            <li key={c} className="chip">
-              <CheckIcon className="h-3 w-3 text-sage" aria-hidden /> {c}
-            </li>
-          ))}
-        </ul>
+        <p className="mt-7 text-sm text-ink-2">{home.hero.chips.join(" · ")}</p>
       </div>
       <HeroVisual />
     </div>
   </section>
 );
 
-const Ticker = () => (
-  <div className="border-y border-border bg-paper/60">
-    <div className="wrap flex items-center gap-4 py-3">
-      <span className="flex shrink-0 items-center gap-2 font-mono text-[0.6875rem] font-medium uppercase tracking-[0.12em] text-ink">
-        <span className="pulse-dot h-1.5 w-1.5 rounded-full bg-glow" />
-        {home.ticker.label}
-      </span>
-      <div className="mask-fade-x relative flex-1 overflow-hidden">
-        <div className="marquee-x flex w-max gap-10 whitespace-nowrap text-sm text-ink-2">
-          {[0, 1].map((dup) => (
-            <ul key={dup} className="flex gap-10" aria-hidden={dup === 1}>
-              {home.ticker.items.map((t) => (
-                <li key={t} className="flex items-center gap-10">
-                  {t}
-                  <span className="h-1 w-1 rounded-full bg-ink/20" />
-                </li>
-              ))}
-            </ul>
-          ))}
-        </div>
-      </div>
-    </div>
-  </div>
-);
-
 // ─── Vad LeTrend är ──────────────────────────────────────────────────────────
 
-const PillarArt = ({ i }: { i: number }) => {
-  if (i === 0)
-    return (
-      <div className="flex items-end gap-1.5">
-        {["UK", "KR", "US", "DE", "SE"].map((t, n) => (
-          <ClipTile key={t} seed={n} tag={t} className={cn("w-9", n === 4 && "ring-2 ring-glow ring-offset-2 ring-offset-paper")} />
-        ))}
-      </div>
-    );
-  if (i === 1)
-    return (
-      <div className="flex items-center gap-3">
-        <span className="flex h-11 w-11 items-center justify-center rounded-full bg-ink font-display text-lg font-semibold text-paper">{demo.cm.name.slice(0, 1)}</span>
-        <div className="space-y-1.5">
-          <span className="flex w-fit items-center gap-1.5 rounded-full bg-sage/15 px-2.5 py-1 text-xs font-medium text-sage">
-            <CheckIcon className="h-3 w-3" /> Godkänt av {demo.cm.name}
-          </span>
-          <span className="block h-1.5 w-32 rounded-full bg-ink/10" />
-        </div>
-      </div>
-    );
-  return (
-    <div>
-      <div className="flex h-9 gap-1">
-        {[
-          ["Krok", 16],
-          ["Upplägg", 28],
-          ["Vändning", 32],
-          ["Poäng", 24],
-        ].map(([l, w], n) => (
-          <span
-            key={l}
-            style={{ width: `${w}%` }}
-            className={cn("flex items-center justify-center rounded-lg text-[0.625rem] font-medium", n === 2 ? "bg-glow text-ink" : "bg-ink/[0.07] text-ink-2")}
-          >
-            {l}
-          </span>
-        ))}
-      </div>
-      <span className="mt-2 block font-mono text-[0.625rem] uppercase tracking-[0.1em] text-ink-3">Klippmall · 0:19</span>
-    </div>
-  );
-};
-
 const What = () => (
-  <Section>
-    <SectionHead heading={home.what} />
-    <div className="grid gap-4 md:grid-cols-3">
-      {home.what.pillars.map((p, i) => (
-        <Reveal key={p.title} delay={i * 90} className="surface flex flex-col p-7">
-          <span className="font-mono text-xs text-ink-3">0{i + 1}</span>
-          <h3 className="t-card mt-3 text-2xl">{p.title}</h3>
-          <p className="mt-3 flex-1 leading-relaxed text-ink-2">{p.body}</p>
-          <div className="mt-8 border-t border-border pt-6">
-            <PillarArt i={i} />
-          </div>
-        </Reveal>
-      ))}
+  <Section paper>
+    <div className="grid items-center gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+      <div className="relative mx-auto w-full max-w-sm lg:max-w-none">
+        <Photo src={photos.filmarMat} alt="En hand håller en mobil och filmar tallrikar på ett bord" tilt={-2} tape />
+        <Note className="absolute -bottom-9 right-2" tilt={-3}>
+          {home.what.photoNote}
+        </Note>
+      </div>
+      <div>
+        <SectionHead heading={home.what} className="mb-8 sm:mb-10" />
+        <dl className="border-t border-ink/15">
+          {home.what.pillars.map((p) => (
+            <div key={p.title} className="grid gap-2 border-b border-ink/15 py-6 sm:grid-cols-[11rem_1fr] sm:gap-8">
+              <dt className="t-card text-xl sm:text-2xl">{p.title}</dt>
+              <dd className="leading-relaxed text-ink-2">{p.body}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
     </div>
   </Section>
 );
 
-// ─── Världsmotorn och scenen (mörkt) ─────────────────────────────────────────
+// ─── Samma idé, er lokal. Och motorn bakom (mörkt) ───────────────────────────
 
 const EngineBlock = () => (
-  <section className="px-3 sm:px-4">
-    <div className="on-dark grain overflow-hidden rounded-[32px] bg-espresso text-paper">
-      <div className="wrap py-20 sm:py-28">
-        <div className="grid items-start gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
-          <div>
-            <SectionHead heading={home.engine} className="mb-10" />
-            <ul className="space-y-6">
-              {home.engine.points.map((p, i) => (
-                <Reveal as="li" key={p.title} delay={i * 80} className="grid grid-cols-[2rem_1fr] gap-2">
-                  <span className="pt-1 font-mono text-xs text-glow">0{i + 1}</span>
-                  <div>
-                    <h3 className="t-card text-lg">{p.title}</h3>
-                    <p className="mt-1.5 leading-relaxed text-paper/65">{p.body}</p>
-                  </div>
-                </Reveal>
-              ))}
-            </ul>
-            <TextLink cta={home.engine.cta} dark className="mt-10" />
-          </div>
-          <Reveal delay={120}>
-            <TrendLanes viz={engine.viz} dark />
-          </Reveal>
-        </div>
+  <section className="on-dark bg-espresso text-paper">
+    <div className="wrap py-20 sm:py-28">
+      <SectionHead heading={home.modulation} wide>
+        <p className="mt-5 text-sm text-paper/60">
+          Koncept: <span className="font-semibold text-paper">{home.modulation.conceptTitle}</span>
+        </p>
+      </SectionHead>
+      <ModulationDemo content={home.modulation} />
+      <div className="mt-12">
+        <TextLink cta={home.modulation.cta} dark />
+      </div>
 
-        <div className="my-20 h-px bg-white/10 sm:my-28" />
-
-        <SectionHead heading={home.modulation} wide>
-          <p className="mt-6 inline-flex items-center gap-2 rounded-full border border-white/15 px-3 py-1 text-xs text-paper/70">
-            <span className="mono-label text-paper/45">Koncept</span> {home.modulation.conceptTitle}
-          </p>
-        </SectionHead>
-        <ModulationDemo content={home.modulation} />
-        <div className="mt-12">
-          <TextLink cta={home.modulation.cta} dark />
+      <div className="mt-20 grid items-start gap-12 border-t border-white/15 pt-20 sm:mt-28 sm:pt-28 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
+        <div>
+          <SectionHead heading={home.engine} className="mb-10" />
+          <dl>
+            {home.engine.points.map((p) => (
+              <div key={p.title} className="border-t border-white/15 py-5">
+                <dt className="t-card text-lg">{p.title}</dt>
+                <dd className="mt-1.5 leading-relaxed text-paper/65">{p.body}</dd>
+              </div>
+            ))}
+          </dl>
+          <TextLink cta={home.engine.cta} dark className="mt-6" />
         </div>
+        <TrendLanes viz={engine.viz} dark />
       </div>
     </div>
   </section>
 );
 
-// ─── Så funkar det ───────────────────────────────────────────────────────────
+// ─── Appen: kundens upplevelse ───────────────────────────────────────────────
 
 const How = () => {
   const [active, setActive] = useState(0);
   const step = home.how.steps[active];
-  const wide = step.mock === "bibliotek" || step.mock === "plan";
   return (
     <Section>
-      <SectionHead heading={home.how} />
-      <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16">
-        <ol className="grid gap-2">
-          {home.how.steps.map((s, i) => (
-            <li key={s.title}>
-              <button
-                type="button"
-                onClick={() => setActive(i)}
-                onMouseEnter={() => setActive(i)}
-                aria-current={active === i ? "step" : undefined}
-                className={cn(
-                  "w-full rounded-3xl border p-5 text-left transition-all duration-300 sm:p-6",
-                  active === i ? "border-ink/15 bg-paper shadow-soft" : "border-transparent hover:bg-ink/[0.03]",
-                )}
-              >
-                <span className="flex items-center justify-between gap-4">
-                  <span className="flex items-baseline gap-3">
-                    <span className={cn("font-mono text-xs", active === i ? "text-glow" : "text-ink-3")}>0{i + 1}</span>
-                    <span className="t-card text-xl sm:text-2xl">{s.title}</span>
+      <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-[1fr_minmax(0,26rem)] lg:gap-20">
+        <div className="min-w-0">
+          <SectionHead heading={home.how} className="mb-8 sm:mb-10" />
+          <ol className="border-t border-ink/15">
+            {home.how.steps.map((s, i) => (
+              <li key={s.title} className="border-b border-ink/15">
+                <button
+                  type="button"
+                  onClick={() => setActive(i)}
+                  aria-current={active === i ? "step" : undefined}
+                  className={cn("grid w-full grid-cols-[1.75rem_1fr] gap-x-3 py-5 text-left transition-colors", active !== i && "text-ink-3 hover:text-ink")}
+                >
+                  <span className={cn("t-card text-xl", active === i ? "text-glow" : "text-ink-3")}>{i + 1}</span>
+                  <span>
+                    <span className="t-card block text-xl sm:text-2xl">{s.title}</span>
+                    {active === i && (
+                      <>
+                        <span className="mt-2 block max-w-lg leading-relaxed text-ink-2">{s.body}</span>
+                        <span className="mt-2 block text-sm font-semibold text-ink">{s.who}</span>
+                      </>
+                    )}
                   </span>
-                  <span className={cn("chip hidden shrink-0 sm:inline-flex", active === i && "border-ink/20")}>{s.who}</span>
-                </span>
-                <span className={cn("mt-2 block pl-8 leading-relaxed text-ink-2", active !== i && "hidden sm:block sm:text-ink-3")}>{s.body}</span>
-              </button>
-            </li>
-          ))}
-        </ol>
-        <div className="relative flex min-h-[420px] items-center justify-center rounded-[32px] bg-ink/[0.045] p-6 sm:min-h-[600px] sm:p-10">
-          <div key={step.mock + active} className={cn("w-full animate-scale-in", wide ? "max-w-xl" : "max-w-[280px]")}>
-            <ProductMock id={step.mock} />
+                </button>
+              </li>
+            ))}
+          </ol>
+          <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
+            <TextLink cta={home.how.cta} />
+            <SampleNote />
           </div>
-          <SampleNote className="absolute bottom-4 right-6" />
         </div>
-      </div>
-      <div className="mt-10">
-        <TextLink cta={home.how.cta} />
+        <div className="relative mx-auto w-full max-w-[20rem] lg:max-w-none">
+          <div aria-hidden className="absolute -inset-x-6 bottom-6 top-10 -rotate-2 bg-honey sm:-inset-x-10" />
+          <div className="relative mx-auto w-[86%] max-w-[20rem]">
+            <ProductMock id={step.mock} className="max-w-none" />
+          </div>
+          <Sticker src={cutouts.barista} alt="" tilt={-5} className="absolute -left-10 bottom-10 hidden w-[38%] sm:block lg:-left-24" />
+        </div>
       </div>
     </Section>
   );
 };
+
+// ─── Människorna ─────────────────────────────────────────────────────────────
+
+const People = () => (
+  <Section paper className="overflow-hidden">
+    <div className="grid items-center gap-14 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
+      <div className="relative mx-auto w-full max-w-xl pb-16 lg:max-w-none">
+        <Photo src={photos.teamTavla} alt="Fem unga personer runt ett bord med datorer och anteckningar" ratio="aspect-[3/2]" tilt={-1.5} tape className="w-[88%]" />
+        <Photo
+          src={photos.studioVagg}
+          alt="En person klipper video vid en skärm, väggen full av utskrivna bilder"
+          ratio="aspect-[4/5]"
+          tilt={4}
+          delay={120}
+          className="absolute bottom-0 right-0 w-[38%]"
+        />
+        {home.people.notes[0] && (
+          <Note className="absolute -top-9 left-[8%]" tilt={-3}>
+            {home.people.notes[0]}
+          </Note>
+        )}
+      </div>
+      <div>
+        <SectionHead heading={home.people} className="mb-8 sm:mb-8" />
+        {home.people.notes[1] && (
+          <Note className="mb-8" tilt={-2}>
+            ”{home.people.notes[1]}”
+          </Note>
+        )}
+        <TextLink cta={home.people.cta} />
+      </div>
+    </div>
+  </Section>
+);
 
 // ─── Exempel ─────────────────────────────────────────────────────────────────
 
@@ -283,34 +230,25 @@ const Examples = () => (
       <SectionHead heading={home.examples} className="mb-0 sm:mb-0" />
       <TextLink cta={home.examples.cta} />
     </div>
-    <div className="mt-10 grid gap-4 md:grid-cols-2">
-      {examples.businesses.map((b, i) => (
-        <Reveal key={b.id} delay={i * 100}>
-          <Link to={`/exempel#${b.id}`} className="group relative block overflow-hidden rounded-[28px] bg-ink">
-            <img
-              src={exampleImages[b.id]?.src}
-              alt={exampleImages[b.id]?.alt ?? b.name}
-              loading="lazy"
-              className="aspect-[4/3] w-full object-cover opacity-90 transition-transform duration-700 group-hover:scale-[1.03]"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent" />
-            <span className="absolute left-5 top-5 rounded-full bg-paper/90 px-3 py-1 font-mono text-[0.625rem] font-medium uppercase tracking-[0.1em] text-ink">
-              Exempel · inte kund
-            </span>
-            <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-6 text-paper">
-              <div>
-                <p className="text-sm text-paper/70">
-                  {b.type} · {b.city}
-                </p>
-                <h3 className="t-card text-2xl sm:text-3xl">{b.name}</h3>
-                <p className="mt-1 text-sm text-paper/70">{b.concepts.length} koncept, ett i varje fack</p>
-              </div>
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-paper text-ink transition-transform group-hover:-translate-y-1 group-hover:translate-x-1">
-                <ArrowUpRight className="h-5 w-5" />
-              </span>
-            </div>
-          </Link>
-        </Reveal>
+    <div className="mt-10 grid gap-5 md:grid-cols-2">
+      {examples.businesses.map((b) => (
+        <Link key={b.id} to={`/exempel#${b.id}`} className="group relative block overflow-hidden rounded-2xl bg-ink">
+          <img
+            src={exampleImages[b.id]?.src}
+            alt={exampleImages[b.id]?.alt ?? b.name}
+            loading="lazy"
+            className="aspect-[4/3] w-full object-cover opacity-90 transition-opacity duration-300 group-hover:opacity-100"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent" />
+          <span className="absolute left-4 top-4 bg-paper px-2.5 py-1 text-xs font-semibold text-ink">Exempel, inte kund</span>
+          <div className="absolute inset-x-0 bottom-0 p-6 text-paper">
+            <p className="text-sm text-paper/70">
+              {b.type} · {b.city}
+            </p>
+            <h3 className="t-card text-2xl underline decoration-transparent underline-offset-4 transition-colors group-hover:decoration-glow sm:text-3xl">{b.name}</h3>
+            <p className="mt-1 text-sm text-paper/70">{b.concepts.length} koncept, ett i varje fack</p>
+          </div>
+        </Link>
       ))}
     </div>
   </Section>
@@ -319,49 +257,53 @@ const Examples = () => (
 // ─── Originalitet och paket ──────────────────────────────────────────────────
 
 const Originality = () => (
-  <Section paper>
-    <Reveal className="mx-auto max-w-4xl text-center">
-      <p className="eyebrow mb-6">{home.originality.eyebrow}</p>
-      <h2 className="t-display text-4xl sm:text-6xl">{home.originality.title}</h2>
-      {home.originality.body && <p className="lede mx-auto mt-6 max-w-2xl">{home.originality.body}</p>}
-      <div className="mt-9">
-        <ButtonLink cta={home.originality.cta} variant="ghost" size="lg" />
+  <Section paper className="overflow-hidden">
+    <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,10rem)_1fr_minmax(0,10rem)] lg:gap-14">
+      <Photo src={frames.barSkvaller} alt="Stillbild ur Elviras klipp: två bartendrar bakom baren" ratio="aspect-[9/16]" tilt={-4} className="hidden lg:block" />
+      <div className="mx-auto max-w-3xl lg:text-center">
+        <p className="eyebrow mb-4">{home.originality.eyebrow}</p>
+        <h2 className="t-display text-4xl sm:text-6xl">{home.originality.title}</h2>
+        {home.originality.body && <p className="lede mt-6 lg:mx-auto lg:max-w-2xl">{home.originality.body}</p>}
+        <div className="mt-9">
+          <ButtonLink cta={home.originality.cta} variant="ghost" size="lg" />
+        </div>
       </div>
-    </Reveal>
+      <Print tilt={4} delay={120} className="hidden lg:block">
+        <img src={images.renderKafe0} alt="Samma scen som lågpoly-rendering i ett kafé" loading="lazy" className="pixelated block aspect-[9/16] w-full object-cover" />
+      </Print>
+    </div>
   </Section>
 );
 
 const PricingTeaser = () => (
   <Section>
-    <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+    <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
       <div>
         <SectionHead heading={home.pricing} className="mb-8 sm:mb-8" />
         <ButtonLink cta={home.pricing.cta} />
       </div>
-      <div className="grid gap-3 sm:grid-cols-3">
-        {pricing.plans.map((p, i) => (
-          <Reveal
-            key={p.name}
-            delay={i * 80}
-            className={cn("flex flex-col rounded-[24px] border p-6", p.highlight ? "border-ink bg-ink text-paper" : "border-border bg-paper")}
-          >
-            <span className={cn("mono-label", p.highlight ? "text-glow" : "text-ink-3")}>{p.badge ?? `0${i + 1}`}</span>
-            <h3 className="t-card mt-3 text-2xl">{p.name}</h3>
-            <p className={cn("mt-2 flex-1 text-sm leading-snug", p.highlight ? "text-paper/65" : "text-ink-2")}>{p.tagline}</p>
-            {p.price ? (
-              <>
-                <p className="mt-6">
-                  {p.pricePrefix && <span className={cn("mr-1 text-sm", p.highlight ? "text-paper/60" : "text-ink-3")}>{p.pricePrefix}</span>}
+      <ul className="border-t-2 border-ink">
+        {pricing.plans.map((p) => (
+          <li key={p.name} className="grid grid-cols-[1fr_auto] items-baseline gap-x-6 gap-y-1 border-b border-ink/15 py-6">
+            <h3 className="t-card text-2xl sm:text-3xl">
+              {p.name}
+              {p.highlight && p.badge && <span className="hand ml-3 inline-block -rotate-2 text-[1.375rem] text-glow">{p.badge}</span>}
+            </h3>
+            <p className="row-span-2 text-right">
+              {p.price ? (
+                <>
+                  {p.pricePrefix && <span className="mr-1.5 text-sm text-ink-3">{p.pricePrefix}</span>}
                   <span className="font-display text-3xl font-semibold tracking-[-0.03em]">{p.price}</span>
-                </p>
-                <p className={cn("text-xs", p.highlight ? "text-paper/50" : "text-ink-3")}>{p.unit}</p>
-              </>
-            ) : (
-              <p className="mt-6 font-display text-xl font-semibold tracking-[-0.02em]">{p.unit}</p>
-            )}
-          </Reveal>
+                  <span className="block text-xs text-ink-3">{p.unit}</span>
+                </>
+              ) : (
+                <span className="font-display text-xl font-semibold tracking-[-0.02em]">{p.unit}</span>
+              )}
+            </p>
+            <p className="max-w-md text-sm leading-snug text-ink-2">{p.tagline}</p>
+          </li>
         ))}
-      </div>
+      </ul>
     </div>
   </Section>
 );
@@ -395,23 +337,19 @@ const Home = () => (
       ]}
     />
     <Hero />
-    <Ticker />
     <What />
     <EngineBlock />
     <How />
-
-    <Section paper>
-      <SectionHead heading={home.cost} />
-      <Reveal>
-        <CostBars cost={home.cost} className="bg-background" />
-      </Reveal>
-    </Section>
+    <People />
 
     <Section>
+      <SectionHead heading={home.cost} />
+      <CostBars cost={home.cost} />
+    </Section>
+
+    <Section paper>
       <SectionHead heading={home.compare} />
-      <Reveal>
-        <CompareTable table={home.compare.table} />
-      </Reveal>
+      <CompareTable table={home.compare.table} />
       <div className="mt-10">
         <TextLink cta={home.compare.cta} />
       </div>
@@ -421,14 +359,11 @@ const Home = () => (
     <Originality />
     <PricingTeaser />
 
-    <Section tight>
+    <Section tight paper>
       <div className="grid gap-10 lg:grid-cols-[0.7fr_1.3fr] lg:gap-16">
         <div>
           <h2 className="t-section text-[2rem] sm:text-5xl">{home.faq.title}</h2>
-          <Link to={home.faq.cta.to} className="group mt-6 inline-flex items-center gap-1.5 text-sm font-medium underline decoration-ink/25 underline-offset-[5px] hover:decoration-glow">
-            {home.faq.cta.label}
-            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-          </Link>
+          <TextLink cta={home.faq.cta} className="mt-6" />
         </div>
         <FaqList items={home.faq.items} />
       </div>

@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { Cta, Heading } from "@/content/types";
 import Reveal from "./Reveal";
@@ -11,7 +11,8 @@ type Variant = "primary" | "glow" | "ghost" | "light" | "outline-light";
 
 const variants: Record<Variant, string> = {
   primary: "bg-ink text-paper hover:bg-espresso-2",
-  glow: "bg-glow text-ink hover:brightness-105",
+  // Huvudknappen: samma hårda skugga som utskrifterna, trycks ned vid klick.
+  glow: "border-2 border-ink bg-glow text-ink shadow-[3px_3px_0_0_hsl(var(--foreground))] hover:-translate-x-px hover:-translate-y-px hover:shadow-[4px_4px_0_0_hsl(var(--foreground))] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none",
   ghost: "border border-ink/15 bg-transparent text-ink hover:border-ink/40 hover:bg-ink/[0.03]",
   light: "bg-paper text-ink hover:bg-white",
   "outline-light": "border border-white/20 text-paper hover:border-white/50 hover:bg-white/5",
@@ -21,22 +22,20 @@ interface ButtonLinkProps {
   cta: Cta;
   variant?: Variant;
   size?: "md" | "lg";
-  arrow?: boolean;
   className?: string;
 }
 
-export const ButtonLink = ({ cta, variant = "primary", size = "md", arrow = true, className }: ButtonLinkProps) => (
+export const ButtonLink = ({ cta, variant = "primary", size = "md", className }: ButtonLinkProps) => (
   <Link
     to={cta.to}
     className={cn(
-      "group inline-flex items-center justify-center gap-2 rounded-full font-medium transition-all duration-200 active:scale-[0.98]",
+      "inline-flex items-center justify-center rounded-xl font-semibold transition-all duration-150",
       size === "lg" ? "px-7 py-3.5 text-base" : "h-11 px-5 text-sm",
       variants[variant],
       className,
     )}
   >
     {cta.label}
-    {arrow && <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden />}
   </Link>
 );
 
@@ -102,13 +101,14 @@ export const SectionHead = ({ heading, className, align = "left", as: Tag = "h2"
 
 // ─── Småsaker ────────────────────────────────────────────────────────────────
 
-export const LaneBadge = ({ lane, label, className }: { lane: "som-det-ar" | "anpassa" | "bygg-om"; label: string; className?: string }) => (
+export const LaneBadge = ({ lane, label, className, solid }: { lane: "som-det-ar" | "anpassa" | "bygg-om"; label: string; className?: string; solid?: boolean }) => (
   <span
     className={cn(
-      "inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-[0.6875rem] font-medium",
-      lane === "som-det-ar" && "bg-sage/15 text-sage",
-      lane === "anpassa" && "bg-honey/25 text-[hsl(32_70%_28%)]",
-      lane === "bygg-om" && "bg-glow/15 text-[hsl(14_80%_38%)]",
+      "inline-flex shrink-0 items-center gap-1.5 rounded-md px-2 py-0.5 text-[0.6875rem] font-semibold",
+      solid && "text-ink",
+      !solid && lane === "som-det-ar" && "bg-sage/15 text-sage",
+      !solid && lane === "anpassa" && "bg-honey/25 text-[hsl(32_70%_28%)]",
+      !solid && lane === "bygg-om" && "bg-glow/15 text-[hsl(14_80%_38%)]",
       className,
     )}
   >

@@ -19,7 +19,6 @@ const Engine = () => (
       <div className="grid gap-4 md:grid-cols-3">
         {c.problem.points.map((p, i) => (
           <Reveal key={p.title} delay={i * 80} className="surface p-7">
-            <span className="font-mono text-xs text-ink-3">0{i + 1}</span>
             <h3 className="t-card mt-3 text-xl">{p.title}</h3>
             <p className="mt-2.5 leading-relaxed text-ink-2">{p.body}</p>
           </Reveal>
@@ -29,10 +28,10 @@ const Engine = () => (
 
     <Section paper>
       <SectionHead heading={c.how} />
-      <ol className="grid gap-px overflow-hidden rounded-[28px] border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
+      <ol className="grid gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
         {c.how.steps.map((s, i) => (
           <Reveal as="li" key={s.title} delay={i * 80} className="bg-paper p-7">
-            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-ink font-mono text-xs text-paper">0{i + 1}</span>
+            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-ink text-xs text-paper">0{i + 1}</span>
             <h3 className="t-card mt-5 text-xl">{s.title}</h3>
             <p className="mt-2.5 text-sm leading-relaxed text-ink-2">{s.body}</p>
           </Reveal>
@@ -96,7 +95,7 @@ const Engine = () => (
         <FaqList items={c.faq.items} />
       </div>
     </Section>
-    <div className="bg-paper pt-3 sm:pt-4">
+    <div>
       <Closing />
     </div>
   </Layout>

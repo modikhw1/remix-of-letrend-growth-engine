@@ -2,15 +2,15 @@ import type { LabContent } from "./types";
 
 export const lab: LabContent = {
   seo: {
-    title: "LeTrend Lab: videoförståelse och 3D | LeTrend",
+    title: "LeTrend Lab: videoförståelse och rendering | LeTrend",
     description:
-      "LeTrend Lab är där vi utvecklar videoförståelse, kluster och 3D-förhandsvisningar av koncept. Pågående arbete, inget som ingår i tjänsten i dag.",
+      "LeTrend Lab bygger videoförståelse, kluster och lågpolyrendering. Renderingen visar hur klippet ska se ut i er lokal, när referensen inte räcker.",
   },
 
   hero: {
     eyebrow: "LeTrend Lab",
-    title: "LeTrend Lab. Det vi bygger nu.",
-    lede: "Videoförståelse, kluster och scener i lågpoly. Det mesta här är pågående arbete.",
+    title: "LeTrend Lab. Tekniken bakom koncepten.",
+    lede: "Videoförståelse, kluster och lågpolyrendering. Det som fungerar används redan. Labbet gör det skarpare.",
     primary: { label: "Boka ett samtal", to: "/kom-igang" },
   },
 
@@ -19,7 +19,7 @@ export const lab: LabContent = {
     { title: "Missarna räknas", body: "Vi läser det som inte bar lika noga som det som bar." },
     { title: "Tonen är en egen axel", body: "Torr, varm, kaxig eller blyg sorteras för sig, bredvid formatet." },
     { title: "Tempo är också ett format", body: "Samma idé blir en annan sort bara genom klipprytmen." },
-    { title: "Scener i lågpoly", body: "Ett referensklipp byggs upp som en enkel 3D-scen." },
+    { title: "Scener i lågpoly", body: "Referensklippet visar någon annans lokal. Renderingen visar er." },
     { title: "Samma scen, annan lokal", body: "Disken byts, rekvisitan byts, slagen står kvar." },
     { title: "Manus som byts ut", body: "Samma rörelser, andra repliker, en annan ton." },
     { title: "Människan sist", body: "Inget härifrån når en kund utan att en människa tittat på det." },
@@ -29,16 +29,16 @@ export const lab: LabContent = {
     eyebrow: "Från referens till er version",
     title: "Fyra led",
     stages: [
-      { label: "01", title: "Referens", body: "Ett klipp som fungerat någon annanstans." },
-      { label: "02", title: "Läsning", body: "Personer, disk, rekvisita, slag. Och det som bär." },
-      { label: "03", title: "Rendering", body: "Scenen byggs upp i lågpoly, utan något av originalets bild." },
-      { label: "04", title: "Anpassning", body: "Ny lokal, ny rekvisita, nytt manus." },
+      { label: "01", title: "Referensklippet", body: "Ett riktigt klipp som fungerat någon annanstans." },
+      { label: "02", title: "Det motorn läser", body: "Personer, disk, rekvisita, slag och det som bär klippet." },
+      { label: "03", title: "Scenen som trådmodell", body: "Klippet brutet i sina delar, utan något av originalets bild." },
+      { label: "04", title: "Er version renderad", body: "Scener borttagna eller förlängda, manus utbytt, lokal och rekvisita ersatta med era." },
     ],
   },
 
   clusters: {
     eyebrow: "Klusterkartan",
-    title: "Tusentals klipp, i ordning",
+    title: "Tusentals klipp, sorterade",
     body: "Varje punkt är ett klipp. Närhet betyder släktskap.",
     labels: [
       "Disken som scen",
@@ -75,16 +75,16 @@ export const lab: LabContent = {
     eyebrow: "Pågående",
     title: "På bänken just nu",
     items: [
-      { title: "3D-förhandsvisning av koncept", body: "Se scenen innan ni filmar den.", status: "Prövas" },
-      { title: "Byte av lokal i scenen", body: "Samma slag, er disk.", status: "Pågår" },
+      { title: "Bättre rendering av lokaler", body: "Fler yttyper, bättre ljus, mer detalj.", status: "Pågår" },
       { title: "Ton som reglage", body: "Samma manus, torrare eller varmare.", status: "Tidigt" },
       { title: "Missar som signal", body: "Vad som gör att ett format slutar bära.", status: "Pågår" },
       { title: "Passform direkt ur klippet", body: "Facket föreslås redan när klippet läses in.", status: "Prövas" },
+      { title: "Fler kluster synliga", body: "Mönster som i dag bara finns i data görs tillgängliga.", status: "Pågår" },
     ],
   },
 
   closing: {
-    title: "Det mesta här är inte klart",
-    body: "Det som håller flyttar in i tjänsten när det gör nytta för en kund. Fram till dess står det här.",
+    title: "Labbet stannar inte",
+    body: "Det som fungerar flyttar in i tjänsten. Det som är på gång står här.",
   },
 };

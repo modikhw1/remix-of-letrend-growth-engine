@@ -67,14 +67,14 @@ const Nav = () => {
     <header ref={navRef} className="sticky top-0 z-50">
       <a
         href="#innehall"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-sm focus:text-paper"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-ink focus:px-4 focus:py-2 focus:text-sm focus:text-paper"
       >
         Hoppa till innehållet
       </a>
       <div
         className={cn(
           "transition-[background-color,border-color,backdrop-filter] duration-300",
-          "bg-background/85 backdrop-blur-xl",
+          "bg-background",
           scrolled || mobile || open !== null ? "border-b border-border" : "border-b border-transparent",
         )}
       >
@@ -94,7 +94,7 @@ const Nav = () => {
                   aria-controls={`nav-panel-${i}`}
                   onClick={() => setOpen(open === i ? null : i)}
                   className={cn(
-                    "flex items-center gap-1 rounded-full px-3.5 py-2 text-sm font-medium transition-colors",
+                    "flex items-center gap-1 rounded-lg px-3.5 py-2 text-sm font-medium transition-colors",
                     open === i || groupActive(i) ? "text-ink" : "text-ink-2 hover:text-ink",
                     open === i && "bg-ink/[0.05]",
                   )}
@@ -109,7 +109,7 @@ const Nav = () => {
                     open === i ? "visible translate-y-0 opacity-100" : "invisible -translate-y-1 opacity-0",
                   )}
                 >
-                  <div className="grid grid-cols-2 gap-1 rounded-3xl border border-border bg-paper p-2 shadow-lift">
+                  <div className="grid grid-cols-2 gap-1 rounded-2xl border border-border bg-paper p-2 shadow-lift">
                     {group.items.map((item) => (
                       <Link
                         key={item.to}
@@ -133,7 +133,7 @@ const Nav = () => {
                 key={link.to}
                 to={link.to}
                 className={cn(
-                  "rounded-full px-3.5 py-2 text-sm font-medium transition-colors",
+                  "rounded-lg px-3.5 py-2 text-sm font-medium transition-colors",
                   pathname === link.to ? "text-ink" : "text-ink-2 hover:text-ink",
                 )}
               >
@@ -145,13 +145,13 @@ const Nav = () => {
           <div className="flex items-center gap-2">
             <Link
               to={site.cta.primary.to}
-              className="hidden h-10 items-center rounded-full bg-ink px-4 text-sm font-medium text-paper transition-colors hover:bg-espresso-2 sm:inline-flex"
+              className="hidden h-10 items-center rounded-lg bg-ink px-4 text-sm font-medium text-paper transition-colors hover:bg-espresso-2 sm:inline-flex"
             >
               {site.cta.primary.label}
             </Link>
             <button
               type="button"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border bg-paper lg:hidden"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-border bg-paper lg:hidden"
               aria-expanded={mobile}
               aria-controls="mobilmeny"
               aria-label={mobile ? "Stäng menyn" : "Öppna menyn"}
@@ -200,7 +200,7 @@ const Nav = () => {
           ))}
           <Link
             to={site.cta.primary.to}
-            className="mt-8 flex items-center justify-center rounded-full bg-ink py-4 text-base font-medium text-paper"
+            className="mt-8 flex items-center justify-center rounded-lg bg-ink py-4 text-base font-medium text-paper"
           >
             {site.cta.primary.label}
           </Link>

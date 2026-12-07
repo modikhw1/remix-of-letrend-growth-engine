@@ -14,9 +14,10 @@ export default {
     },
     extend: {
       fontFamily: {
-        sans: ["'Geist'", "-apple-system", "BlinkMacSystemFont", "'Segoe UI'", "sans-serif"],
-        display: ["'Bricolage Grotesque'", "'Geist'", "-apple-system", "sans-serif"],
-        mono: ["'Geist Mono'", "ui-monospace", "SFMono-Regular", "Menlo", "monospace"],
+        sans: ["'Schibsted Grotesk'", "-apple-system", "BlinkMacSystemFont", "'Segoe UI'", "sans-serif"],
+        display: ["'Bricolage Grotesque'", "'Schibsted Grotesk'", "-apple-system", "sans-serif"],
+        mono: ["ui-monospace", "SFMono-Regular", "Menlo", "Consolas", "monospace"],
+        hand: ["'Caveat'", "'Segoe Print'", "cursive"],
       },
       boxShadow: {
         hard: "4px 4px 0 #1F1A14",

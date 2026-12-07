@@ -36,7 +36,7 @@ const Feature = () => {
           { name: f.nav.label, to: `/plattformen/${f.slug}` },
         ]}
         aside={
-          <div className="flex flex-col items-center rounded-[32px] bg-ink/[0.045] p-6 sm:p-10">
+          <div className="flex flex-col items-center rounded-2xl bg-ink/[0.045] p-6 sm:p-10">
             <div className={cn("w-full", wide ? "max-w-xl" : "max-w-[270px]")}>
               <ProductMock id={f.mock} />
             </div>
@@ -48,8 +48,7 @@ const Feature = () => {
       <Section paper>
         <div className="grid gap-4 lg:grid-cols-3">
           {f.sections.map((s, i) => (
-            <Reveal key={s.title} delay={i * 90} className="rounded-[28px] border border-border bg-background p-7 sm:p-8">
-              <span className="font-mono text-xs text-glow">0{i + 1}</span>
+            <Reveal key={s.title} delay={i * 90} className="rounded-2xl border border-border bg-background p-7 sm:p-8">
               <h2 className="t-card mt-3 text-2xl">{s.title}</h2>
               <p className="mt-3 leading-relaxed text-ink-2">{s.body}</p>
               {s.bullets && (
@@ -67,7 +66,7 @@ const Feature = () => {
       </Section>
 
       <Section tight>
-        <div className="on-dark grid gap-8 rounded-[32px] bg-espresso p-8 text-paper sm:p-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+        <div className="on-dark grid gap-8 rounded-2xl bg-espresso p-8 text-paper sm:p-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
           <h2 className="t-section text-3xl sm:text-4xl">{f.replaces.title}</h2>
           <ul className="grid gap-3 sm:grid-cols-2">
             {f.replaces.items.map((r) => (
@@ -90,7 +89,7 @@ const Feature = () => {
         <p className="eyebrow mb-6">Resten av plattformen</p>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {others.map((o) => (
-            <Link key={o.slug} to={`/plattformen/${o.slug}`} className="group flex items-start justify-between gap-4 rounded-3xl border border-border bg-background p-5 transition-colors hover:border-ink/30">
+            <Link key={o.slug} to={`/plattformen/${o.slug}`} className="group flex items-start justify-between gap-4 rounded-2xl border border-border bg-background p-5 transition-colors hover:border-ink/30">
               <span>
                 <span className="block font-display text-lg font-semibold">{o.nav.label}</span>
                 <span className="mt-1 block text-sm leading-snug text-ink-3">{o.nav.blurb}</span>
@@ -100,7 +99,7 @@ const Feature = () => {
           ))}
         </div>
       </Section>
-      <div className="bg-paper pt-3 sm:pt-4">
+      <div>
         <Closing />
       </div>
     </Layout>

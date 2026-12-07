@@ -2,15 +2,15 @@ import type { EngineContent } from "./types";
 
 export const engine: EngineContent = {
   seo: {
-    title: "Världsmotorn: TikTok-trender i tid | LeTrend",
+    title: "Världsmotorn: TikTok-trender tidigt | LeTrend",
     description:
-      "Världsmotorn är systemet bakom LeTrend. Det samlar TikTok-klipp som fungerar i andra länder, läser dem med AI och sorterar dem efter vad ni kan filma.",
+      "Världsmotorn samlar TikTok-klipp som fungerar i andra länder, läser dem med AI och sorterar dem efter vad ni kan filma. Så hittar ni formaten tidigt.",
   },
 
   hero: {
     eyebrow: "Världsmotorn",
-    title: "Världsmotorn hittar TikTok-trender medan de är nya",
-    lede: "Ett system som samlar klipp som redan fungerar, ofta i andra länder, och läser vad som får dem att fungera. En människa avgör vad som når er.",
+    title: "Världsmotorn hittar TikTok-trender innan alla sett dem",
+    lede: "Tusentals klipp som fungerat, ofta i andra länder, lästa och sorterade av AI. En människa väljer vilka som blir era.",
     primary: { label: "Boka ett samtal", to: "/kom-igang" },
     secondary: { label: "Så funkar det", to: "/sa-funkar-det" },
   },
@@ -18,19 +18,19 @@ export const engine: EngineContent = {
   problem: {
     eyebrow: "Varför tidpunkten avgör",
     title: "Tidigt slår dyrt",
-    body: "Ett format som redan synts i varje svenskt flöde är förbrukat. Bättre bild eller dyrare produktion ändrar inte det.",
+    body: "Ett upplägg som alla redan sett i sitt flöde är slut. Vare sig kameran är dyrare eller ljuset bättre.",
     points: [
       {
-        title: "Formaten vandrar",
-        body: "Ett upplägg som fungerar på ett ställe dyker upp på andra konton och i andra länder. Så fungerar TikTok.",
+        title: "Format rör sig",
+        body: "Ett skämt börjar på ett konto, dyker upp på tre till och vandrar sedan över språkgränser. Så ser TikTok ut.",
       },
       {
         title: "Publiken här har inte sett det",
-        body: "Det som nyss bar i Storbritannien eller Sydkorea kan vara okänt i ett svenskt flöde. Där finns utrymmet.",
+        body: "Det som nyss fungerade i Storbritannien eller Sydkorea kan vara okänt i ett svenskt flöde. Där finns utrymmet.",
       },
       {
         title: "Sent är bara ett till",
-        body: "När alla redan gjort samma sak känner tittaren igen kroken innan den är slut. Då scrollar man vidare.",
+        body: "När tittaren känner igen kroken innan den är slut scrollar man vidare. Då hjälper ingen produktion.",
       },
     ],
   },
@@ -51,19 +51,19 @@ export const engine: EngineContent = {
     steps: [
       {
         title: "Fångar",
-        body: "Klipp som redan fungerar samlas i ett bibliotek, från många länder och många sorters ställen.",
+        body: "Klipp som fungerat samlas från många länder och sorters ställen. Biblioteket fylls varje vecka.",
       },
       {
         title: "Läser",
-        body: "AI med videoförståelse går igenom varje klipp en gång: vad som händer, scenerna, replikerna och vad det kräver.",
+        body: "AI med videoförståelse går igenom varje klipp en gång: scener, repliker, vad som bär och vad det kräver att filma.",
       },
       {
         title: "Matchar",
-        body: "Klippet ställs mot det ni har att filma med och hamnar i ett fack: Som det är, Anpassa eller Bygg om.",
+        body: "Klippet ställs mot det ni har att filma med. Facket sätts: Som det är, Anpassa eller Bygg om.",
       },
       {
         title: "Människa godkänner",
-        body: "Er content manager väljer, skriver om och godkänner. Inget når er utan att en människa har sagt ja.",
+        body: "Er content manager väljer, skriver om och lägger konceptet i planen. Inget når er utan att en människa sagt ja.",
       },
     ],
   },
@@ -71,31 +71,31 @@ export const engine: EngineContent = {
   reading: {
     eyebrow: "Vad som läses ut",
     title: "Ett klipp, genomgånget en gång",
-    body: "Det här vet vi om varje klipp i biblioteket.",
+    body: "Det här vet motorn om varje klipp i biblioteket.",
     fields: [
       {
-        title: "Vad som händer",
-        body: "Premissen i en mening. Det som gör att någon stannar.",
+        title: "Premiss",
+        body: "Vad som händer, i en mening. Det som gör att någon stannar kvar.",
       },
       {
-        title: "Scener",
-        body: "Klippet delat i roller, Krok, Upplägg, Vändning, Poäng och Avslut, med längd på varje.",
+        title: "Scenerna",
+        body: "Klippet delat i Krok, Upplägg, Vändning, Poäng och Avslut, med längd på varje del.",
       },
       {
-        title: "Repliker och text",
-        body: "Vad som sägs och vad som står i bild.",
+        title: "Repliker och text i bild",
+        body: "Vad som sägs och vad som syns som text. Båda följer med till konceptet.",
       },
       {
-        title: "Sort",
-        body: "Vilket format det är och vilka kluster det hör till: personlighet, form, tempo.",
+        title: "Format och kluster",
+        body: "Vilken sort det är och vart det hör: personlighet, form, tempo.",
       },
       {
         title: "Vad det kräver",
-        body: "Hur många som är med, vilka delar av lokalen, rekvisita och vad någon behöver klara framför kameran.",
+        body: "Antal personer, vilka delar av lokalen, rekvisita och vad någon behöver klara framför kameran.",
       },
       {
         title: "Vad som bär",
-        body: "Det som får just det här klippet att fungera. Det är det som ska följa med när idén flyttar till er.",
+        body: "Det som får klippet att fungera. Det är det som ska följa med när idén flyttar till er.",
       },
     ],
   },
@@ -103,22 +103,22 @@ export const engine: EngineContent = {
   fit: {
     eyebrow: "Passform",
     title: "Tre fack för varje klipp",
-    body: "Er content manager säger en gång vad ni har att filma med. Sedan hamnar varje klipp i ett av tre fack.",
+    body: "Er content manager vet vad ni har att filma med. Varje klipp hamnar i ett av tre fack.",
     lanes: [
       {
         id: "som-det-ar",
         name: "Som det är",
-        body: "Klippet går att spela in hos er nästan som det är. Manuset skrivs ändå om med era ord.",
+        body: "Idén går att filma nästan rakt av hos er. Manuset skrivs ändå om med era ord.",
       },
       {
         id: "anpassa",
         name: "Anpassa",
-        body: "Idén håller, men något behöver ändras: fler personer, en annan del av lokalen eller en annan rekvisita.",
+        body: "Idén håller, men något behöver ändras: fler personer, en annan del av lokalen eller annan rekvisita.",
       },
       {
         id: "bygg-om",
         name: "Bygg om",
-        body: "Det som bär klippet går att flytta. Nästan allt runt omkring görs om för er.",
+        body: "Det som bär klippet kan flytta. Nästan allt runt omkring görs om för er.",
       },
     ],
   },
@@ -129,19 +129,19 @@ export const engine: EngineContent = {
     items: [
       {
         title: "Den lovar inga visningar",
-        body: "Motorn vet vad som har fungerat någon annanstans. Den vet inte vad algoritmen gör med ert klipp.",
+        body: "Motorn vet vad som fungerat någon annanstans. Den vet inte vad algoritmen gör med just ert klipp.",
       },
       {
         title: "Den gör inga klipp",
-        body: "Ingen AI-genererad bild och ingen AI-röst. Varje klipp spelas in av er.",
+        body: "Ingen AI-genererad bild. Ingen AI-röst i det som publiceras. Varje klipp spelas in av er.",
       },
       {
-        title: "Den bestämmer inte själv",
-        body: "En modell föreslår. En människa godkänner innan något når er.",
+        title: "Den bestämmer inte ensam",
+        body: "En modell föreslår. En människa godkänner innan något hamnar i er plan.",
       },
       {
         title: "Den missar ibland",
-        body: "Ironi, lokal humor och tajming går inte alltid att läsa ut rätt. Därför tittar en människa också.",
+        body: "Ironi, lokal humor och tajming går inte alltid att läsa ur ett klipp. Därför tittar en människa också.",
       },
     ],
   },
@@ -150,20 +150,20 @@ export const engine: EngineContent = {
     title: "Frågor om Världsmotorn",
     items: [
       {
-        q: "Var kommer klippen ifrån?",
-        a: "Från TikTok, i många länder. Det vi sparar är vad vi lärt oss av klippen: scener, repliker, vad som bär. Själva klippen sparar vi inte.",
+        q: "Varifrån kommer klippen i biblioteket?",
+        a: "Från TikTok, i många länder. Vi sparar vad vi lärt oss av varje klipp: scener, repliker, vad som bär. Själva klippen sparar vi inte.",
       },
       {
-        q: "Är det AI som väljer våra klipp?",
-        a: "AI läser och sorterar. Er content manager väljer. En modell föreslår och en människa godkänner.",
+        q: "Väljer AI vilka klipp vi ska göra?",
+        a: "AI läser och sorterar. Er content manager väljer vilka som blir koncept. En modell föreslår, en människa bestämmer.",
       },
       {
-        q: "Hur många klipp finns i biblioteket?",
-        a: "Tusentals, ordnade i kluster efter träffar och missar, personlighet, form och tempo. Det fylls på hela tiden.",
+        q: "Hur stort är biblioteket?",
+        a: "Tusentals klipp, ordnade i kluster efter träffar och missar, personlighet, form och tempo. Det fylls på varje vecka.",
       },
       {
         q: "Varför letar ni i andra länder?",
-        a: "Det som nyss fungerat någon annanstans har publiken här inte sett än. Det ger er ett försprång.",
+        a: "Det som nyss fungerat någon annanstans har publiken här inte sett. Det ger ett försprång som ingen produktion kan köpa.",
       },
     ],
   },

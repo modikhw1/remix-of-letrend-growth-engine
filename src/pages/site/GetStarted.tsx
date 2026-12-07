@@ -7,6 +7,8 @@ import FaqList from "@/components/site/FaqList";
 import { Check, Section, SectionHead } from "@/components/site/ui";
 import { getStarted as c } from "@/content/getStarted";
 import { site } from "@/content/site";
+import { Sticker } from "@/components/site/Print";
+import { cutouts } from "@/content/media";
 import { API_URL } from "@/config";
 
 const field =
@@ -43,7 +45,7 @@ const GetStarted = () => {
             <h1 className="t-display text-[2.6rem] sm:text-6xl">{c.hero.title}</h1>
             <p className="lede mt-6 max-w-lg">{c.hero.lede}</p>
 
-            <div className="mt-10 rounded-[28px] border border-border bg-paper p-7">
+            <div className="mt-10 rounded-2xl border border-border bg-paper p-7">
               <h2 className="t-card text-xl">{c.call.title}</h2>
               <ul className="mt-5 space-y-3.5">
                 {c.call.items.map((i) => (
@@ -53,22 +55,19 @@ const GetStarted = () => {
                 ))}
               </ul>
             </div>
-            <ul className="mt-6 flex flex-wrap gap-2">
-              {site.trust.map((t) => (
-                <li key={t} className="chip">{t}</li>
-              ))}
-            </ul>
+            <p className="mt-6 text-sm text-ink-2">{site.trust.join(" · ")}</p>
+            <Sticker src={cutouts.team} alt="Tre unga personer skrattar, en av dem håller en pizzabit" tilt={-2} className="mt-10 hidden w-[78%] max-w-sm lg:block" />
           </div>
 
           <Reveal delay={100}>
             {state === "sent" ? (
-              <div role="status" className="flex h-full min-h-[420px] flex-col items-center justify-center rounded-[32px] border border-border bg-paper p-10 text-center">
+              <div role="status" className="flex h-full min-h-[420px] flex-col items-center justify-center rounded-2xl border border-border bg-paper p-10 text-center">
                 <CheckCircle2 className="h-12 w-12 text-sage" aria-hidden />
                 <h2 className="t-section mt-5 text-3xl">{c.form.thanksTitle}</h2>
                 <p className="mt-3 max-w-sm text-ink-2">{c.form.thanksBody}</p>
               </div>
             ) : (
-              <form onSubmit={onSubmit} className="rounded-[32px] border border-border bg-paper p-7 shadow-soft sm:p-9">
+              <form onSubmit={onSubmit} className="rounded-2xl border border-border bg-paper p-7 shadow-soft sm:p-9">
                 <div className="grid gap-5">
                   <label className="block text-sm font-medium">
                     {c.form.nameLabel}
@@ -110,8 +109,7 @@ const GetStarted = () => {
         <SectionHead heading={c.after} />
         <ol className="grid gap-4 md:grid-cols-3">
           {c.after.steps.map((s, i) => (
-            <Reveal as="li" key={s.title} delay={i * 80} className="rounded-[28px] border border-border bg-background p-7">
-              <span className="font-mono text-xs text-glow">0{i + 1}</span>
+            <Reveal as="li" key={s.title} delay={i * 80} className="rounded-2xl border border-border bg-background p-7">
               <h3 className="t-card mt-3 text-xl">{s.title}</h3>
               <p className="mt-2.5 leading-relaxed text-ink-2">{s.body}</p>
             </Reveal>

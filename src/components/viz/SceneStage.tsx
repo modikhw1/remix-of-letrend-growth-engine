@@ -89,20 +89,20 @@ const SceneStage = ({ venue, beat, mode = "render", subtitle, label, tags, alt, 
       ref={boxRef}
       role="img"
       aria-label={alt}
-      className={cn("relative aspect-[9/16] w-full overflow-hidden rounded-[22px] bg-espresso-2", className)}
+      className={cn("relative aspect-[9/16] w-full overflow-hidden rounded-lg bg-espresso-2", className)}
     >
       <canvas ref={canvasRef} width={216} height={384} aria-hidden className={cn("pixelated h-full w-full transition-opacity duration-500", ready ? "opacity-100" : "opacity-0")} />
       {!ready && (
         <div aria-hidden className="absolute inset-0 flex items-end justify-center bg-gradient-to-b from-espresso-2 to-espresso p-6">
           {failed ? (
-            <span className="mono-label text-paper/40">3D kunde inte visas här</span>
+            <span className="text-xs text-paper/50">3D kunde inte visas här</span>
           ) : (
             <span className="pulse-dot h-2 w-2 rounded-full bg-glow" />
           )}
         </div>
       )}
       {label && (
-        <span aria-hidden className="absolute left-3 top-3 rounded-full bg-black/55 px-2.5 py-1 font-mono text-[0.625rem] font-medium uppercase tracking-[0.1em] text-white backdrop-blur-sm">
+        <span aria-hidden className="absolute left-2 top-2 bg-paper px-2 py-0.5 text-[0.6875rem] font-semibold text-ink">
           {label}
         </span>
       )}
@@ -112,9 +112,8 @@ const SceneStage = ({ venue, beat, mode = "render", subtitle, label, tags, alt, 
             <span
               key={t}
               style={tagSpots[i]}
-              className="absolute flex items-center gap-1.5 rounded-full border border-honey/40 bg-black/60 px-2 py-0.5 font-mono text-[0.625rem] text-honey backdrop-blur-sm"
+              className="absolute bg-honey px-1.5 py-0.5 text-[clamp(0.5rem,4.4cqw,0.75rem)] font-semibold leading-tight text-ink"
             >
-              <span className="h-1 w-1 rounded-full bg-honey" />
               {t}
             </span>
           ))}
@@ -124,7 +123,7 @@ const SceneStage = ({ venue, beat, mode = "render", subtitle, label, tags, alt, 
         <p
           aria-hidden
           key={subtitle}
-          className="absolute inset-x-4 bottom-[16%] text-center font-sans text-[clamp(0.8rem,3.6cqw,1.05rem)] font-bold leading-tight text-white [text-shadow:0_1px_0_#000,0_0_6px_rgba(0,0,0,.9),1px_1px_0_#000,-1px_-1px_0_#000]"
+          className="absolute inset-x-[6%] top-[9%] text-center font-sans text-[clamp(0.5rem,5.6cqw,1.05rem)] font-bold leading-tight text-white [text-shadow:0_1px_0_#000,0_0_6px_rgba(0,0,0,.9),1px_1px_0_#000,-1px_-1px_0_#000]"
         >
           {subtitle}
         </p>

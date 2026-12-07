@@ -67,7 +67,7 @@ const Compare = () => {
               ))}
             </ul>
           </Reveal>
-          <Reveal delay={100} className="on-dark rounded-[28px] bg-espresso p-7 text-paper sm:p-9">
+          <Reveal delay={100} className="on-dark rounded-2xl bg-espresso p-7 text-paper sm:p-9">
             <h2 className="t-card text-2xl">{c.whenUs.title}</h2>
             <ul className="mt-6 space-y-3.5">
               {c.whenUs.items.map((i) => (
@@ -99,7 +99,7 @@ const Compare = () => {
         <p className="eyebrow mb-6">Fler jämförelser</p>
         <div className="grid gap-3 sm:grid-cols-2">
           {others.map((o) => (
-            <Link key={o.slug} to={`/jamfor/${o.slug}`} className="group flex items-start justify-between gap-4 rounded-3xl border border-border bg-background p-6 transition-colors hover:border-ink/30">
+            <Link key={o.slug} to={`/jamfor/${o.slug}`} className="group flex items-start justify-between gap-4 rounded-2xl border border-border bg-background p-6 transition-colors hover:border-ink/30">
               <span>
                 <span className="block font-display text-xl font-semibold">{o.nav.label}</span>
                 <span className="mt-1 block text-sm text-ink-3">{o.nav.blurb}</span>
@@ -109,7 +109,7 @@ const Compare = () => {
           ))}
         </div>
       </Section>
-      <div className="bg-paper pt-3 sm:pt-4">
+      <div>
         <Closing />
       </div>
     </Layout>

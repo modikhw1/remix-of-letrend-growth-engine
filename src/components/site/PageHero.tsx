@@ -41,7 +41,7 @@ const PageHero = ({ hero, crumbs, aside, dark, className, children }: PageHeroPr
         {(hero.primary || hero.secondary) && (
           <div className="mt-8 flex flex-wrap items-center gap-3">
             {hero.primary && <ButtonLink cta={hero.primary} variant={dark ? "glow" : "primary"} size="lg" />}
-            {hero.secondary && <ButtonLink cta={hero.secondary} variant={dark ? "outline-light" : "ghost"} size="lg" arrow={false} />}
+            {hero.secondary && <ButtonLink cta={hero.secondary} variant={dark ? "outline-light" : "ghost"} size="lg" />}
           </div>
         )}
         {children}

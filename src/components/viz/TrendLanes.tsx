@@ -24,7 +24,7 @@ const TrendLanes = ({ viz, dark, className }: { viz: EngineContent["viz"]; dark?
   const last = viz.markets.length - 1;
 
   return (
-    <figure ref={ref} className={cn("rounded-[28px] border p-5 sm:p-8", dark ? "border-white/10 bg-white/[0.03]" : "border-border bg-paper", className)}>
+    <figure ref={ref} className={cn("rounded-2xl border p-5 sm:p-8", dark ? "border-white/10 bg-white/[0.03]" : "border-border bg-paper", className)}>
       <figcaption className={cn("mb-6 text-sm font-medium", dark ? "text-paper/80" : "text-ink")}>{viz.title}</figcaption>
 
       <div className="relative">
@@ -90,7 +90,7 @@ const TrendLanes = ({ viz, dark, className }: { viz: EngineContent["viz"]; dark?
       </div>
 
       <div className={cn("mt-4 flex items-center justify-between gap-4 pl-[calc(5.5rem+0.75rem)] text-[0.6875rem] sm:pl-[calc(8rem+0.75rem)]", dark ? "text-paper/40" : "text-ink-3")}>
-        <span className="font-mono uppercase tracking-[0.12em]">{viz.axisLabel} →</span>
+        <span className="font-mono">{viz.axisLabel} →</span>
       </div>
       <p className={cn("mt-4 text-xs", dark ? "text-paper/40" : "text-ink-3")}>{viz.disclaimer}</p>
     </figure>

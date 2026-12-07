@@ -115,12 +115,12 @@ const ClusterField = ({ labels, legendHit, legendMiss, className, count = 1400 }
 
   return (
     <figure className={cn("relative", className)}>
-      <div ref={boxRef} className="relative aspect-[4/5] w-full overflow-hidden rounded-[28px] border border-white/10 bg-black/25 sm:aspect-[16/10]">
+      <div ref={boxRef} className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl border border-white/10 bg-black/25 sm:aspect-[16/10]">
         <canvas ref={canvasRef} aria-hidden className="absolute inset-0 h-full w-full" />
         {labels.slice(0, k).map((l, i) => (
           <span
             key={l}
-            className="absolute -translate-x-1/2 whitespace-nowrap rounded-full border border-white/15 bg-black/55 px-2.5 py-1 font-mono text-[0.625rem] uppercase tracking-[0.08em] text-paper/90 backdrop-blur-sm transition-opacity duration-700 sm:text-[0.6875rem]"
+            className="absolute -translate-x-1/2 whitespace-nowrap rounded-full border border-white/15 bg-black/55 px-2.5 py-1 text-xs font-semibold text-paper/90 backdrop-blur-sm transition-opacity duration-700 sm:text-[0.6875rem]"
             style={{
               left: `${CENTERS[i][0] * 100}%`,
               top: `calc(${CENTERS[i][1] * 100}% + 9%)`,

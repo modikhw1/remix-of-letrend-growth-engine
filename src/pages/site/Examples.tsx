@@ -18,9 +18,9 @@ const Examples = () => (
     {c.businesses.map((b, n) => (
       <Section key={b.id} id={b.id} paper={n % 2 === 0} className="scroll-mt-16">
         <div className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14">
-          <Reveal className="relative overflow-hidden rounded-[28px]">
+          <Reveal className="relative overflow-hidden rounded-2xl">
             <img src={exampleImages[b.id]?.src} alt={exampleImages[b.id]?.alt ?? b.name} loading="lazy" className="aspect-[16/10] h-full w-full object-cover" />
-            <span className="absolute left-5 top-5 rounded-full bg-paper/90 px-3 py-1 font-mono text-[0.625rem] font-medium uppercase tracking-[0.1em] text-ink">
+            <span className="absolute left-5 top-5 rounded-full bg-paper/90 px-3 py-1 text-xs font-semibold text-ink">
               Exempel · inte kund
             </span>
           </Reveal>
@@ -41,10 +41,10 @@ const Examples = () => (
 
         <div className="mt-10 grid gap-4 lg:grid-cols-3">
           {b.concepts.map((k, i) => (
-            <Reveal key={k.title} delay={i * 90} className={`flex flex-col rounded-[28px] border border-border p-7 ${n % 2 === 0 ? "bg-background" : "bg-paper"}`}>
+            <Reveal key={k.title} delay={i * 90} className={`flex flex-col rounded-2xl border border-border p-7 ${n % 2 === 0 ? "bg-background" : "bg-paper"}`}>
               <div className="flex items-center justify-between gap-3">
                 <LaneBadge lane={k.lane} label={demo.laneNames[k.lane]} />
-                <span className="truncate font-mono text-[0.625rem] uppercase tracking-[0.1em] text-ink-3">{k.origin}</span>
+                <span className="truncate text-xs font-semibold text-ink-3">{k.origin}</span>
               </div>
               <h3 className="t-card mt-5 text-2xl">{k.title}</h3>
               <p className="mt-2.5 leading-relaxed text-ink-2">{k.premise}</p>
@@ -55,7 +55,7 @@ const Examples = () => (
               <ol className="mt-6 space-y-2 border-t border-border pt-5">
                 {k.scenes.map((s, j) => (
                   <li key={s} className="grid grid-cols-[1.5rem_1fr] text-sm leading-snug text-ink-2">
-                    <span className="font-mono text-xs text-ink-3">{j + 1}</span>
+                    <span className="text-xs text-ink-3">{j + 1}</span>
                     {s}
                   </li>
                 ))}

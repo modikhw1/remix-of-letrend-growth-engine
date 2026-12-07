@@ -2,13 +2,13 @@ import type { GetStartedContent } from "./types";
 
 export const getStarted: GetStartedContent = {
   seo: {
-    title: "Boka ett samtal om TikTok för er verksamhet | LeTrend",
+    title: "Boka samtal om TikTok för restauranger | LeTrend",
     description:
-      "Boka ett samtal med LeTrend. Vi går igenom er restaurang, ert kafé eller er bar och vad ni har att filma med, och ni får en offert efteråt.",
+      "Boka ett samtal med LeTrend. Vi går igenom er restaurang, ert kafé eller er bar, tittar på vad ni har att filma med och skickar en offert.",
   },
 
   hero: {
-    eyebrow: "Kom igång",
+    eyebrow: "kom igång",
     title: "Boka ett samtal om TikTok för ert ställe",
     lede: "Berätta kort om er verksamhet. Vi hör av oss och bokar en tid.",
   },
@@ -16,8 +16,8 @@ export const getStarted: GetStartedContent = {
   call: {
     title: "I samtalet går vi igenom",
     items: [
-      "Ert ställe och vad ni har att filma med",
-      "Hur LeTrend fungerar i en vanlig vecka",
+      "Ert ställe: lokal, personal, vad ni har att filma med",
+      "Hur LeTrend ser ut i en vanlig vecka",
       "Vilken takt och vilket paket som passar er",
     ],
   },
@@ -33,14 +33,14 @@ export const getStarted: GetStartedContent = {
     messagePlaceholder: "Hur många ni är, vad ni har provat, när ni vill börja",
     submit: "Skicka",
     sending: "Skickar",
-    note: "Vi använder uppgifterna för att kontakta er om samtalet. Mer om det i integritetspolicyn.",
+    note: "Vi använder uppgifterna för att kontakta er. Mer i integritetspolicyn.",
     error: "Det gick inte att skicka. Försök igen, eller mejla hej@letrend.se.",
     thanksTitle: "Tack, vi hör av oss",
-    thanksBody: "Vi läser det ni skrivit och återkommer för att boka en tid.",
+    thanksBody: "Vi läser det ni skrivit och återkommer med en tid.",
   },
 
   after: {
-    eyebrow: "Efter samtalet",
+    eyebrow: "efter samtalet",
     title: "Så går det vidare",
     steps: [
       {
@@ -49,10 +49,10 @@ export const getStarted: GetStartedContent = {
       },
       {
         title: "Kort och tillgång",
-        body: "När offerten är godkänd lägger ni in ett kort. Då får ni tillgång till LeTrend-appen.",
+        body: "Godkänn offerten och lägg in ett kort. Då öppnas LeTrend-appen.",
       },
       {
-        title: "Första platsen",
+        title: "Första platsen i planen",
         body: "Er content manager går igenom vad ni har att filma med och fyller planen. Sedan filmar ni.",
       },
     ],
@@ -66,16 +66,16 @@ export const getStarted: GetStartedContent = {
         a: "Nej. Samtalet är till för att se om det passar.",
       },
       {
-        q: "Måste vi bestämma oss i samtalet?",
+        q: "Måste vi bestämma oss direkt?",
         a: "Nej. Ni får en offert efteråt och bestämmer i lugn och ro.",
       },
       {
         q: "Vad ska vi ha klart innan?",
-        a: "Inget särskilt. Det hjälper om ni vet ungefär hur många som kan vara med i klippen.",
+        a: "Inget särskilt. Det hjälper om ni vet ungefär vilka som kan vara med i bild.",
       },
       {
         q: "Binder vi oss till något?",
-        a: "Nej. Det finns ingen bindningstid, varken före eller efter start.",
+        a: "Nej. Ingen bindningstid, varken före eller efter start.",
       },
     ],
   },

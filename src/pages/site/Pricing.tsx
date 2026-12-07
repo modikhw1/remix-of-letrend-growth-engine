@@ -15,55 +15,47 @@ const Pricing = () => (
 
     <section className="pb-10 pt-10 sm:pt-16">
       <div className="wrap">
-        <div className="mx-auto max-w-3xl text-center">
-          <p className="eyebrow mb-5">{c.hero.eyebrow}</p>
+        <div className="max-w-3xl">
+          <p className="eyebrow mb-4">{c.hero.eyebrow}</p>
           <h1 className="t-display text-[2.6rem] sm:text-6xl">{c.hero.title}</h1>
-          <p className="lede mx-auto mt-6 max-w-xl">{c.hero.lede}</p>
+          <p className="lede mt-6 max-w-xl">{c.hero.lede}</p>
         </div>
 
-        <div className="mt-14 grid items-stretch gap-4 lg:grid-cols-3">
-          {c.plans.map((p, i) => (
-            <Reveal
-              key={p.name}
-              delay={i * 90}
-              className={cn(
-                "relative flex flex-col rounded-[32px] border p-8",
-                p.highlight ? "on-dark border-ink bg-espresso text-paper shadow-lift lg:-my-3 lg:py-11" : "border-border bg-paper",
-              )}
-            >
-              <div className="flex items-center justify-between">
-                <h2 className="t-card text-3xl">{p.name}</h2>
-                {p.badge && <span className="rounded-full bg-glow px-3 py-1 text-xs font-semibold text-ink">{p.badge}</span>}
+        <ul className="mt-14 border-t-2 border-ink">
+          {c.plans.map((p) => (
+            <li key={p.name} className={cn("grid gap-x-10 gap-y-6 border-b border-ink/15 py-9 lg:grid-cols-[1fr_1.15fr_15rem] lg:py-11", p.highlight && "relative bg-paper px-5 shadow-[6px_7px_0_0_hsl(var(--foreground))] ring-2 ring-ink sm:px-8 lg:-mx-8")}>
+              <div>
+                <h2 className="t-card text-4xl">
+                  {p.name}
+                  {p.badge && <span className="hand ml-3 inline-block -rotate-2 text-[1.5rem] text-glow">{p.badge}</span>}
+                </h2>
+                <p className="mt-2 text-lg leading-snug text-ink">{p.tagline}</p>
+                <p className="mt-4 text-sm leading-relaxed text-ink-2">{p.forWho}</p>
               </div>
-              <p className={cn("mt-2 leading-snug", p.highlight ? "text-paper/65" : "text-ink-2")}>{p.tagline}</p>
-              <div className="mt-8 flex min-h-[5.75rem] flex-col justify-end">
-                {p.price ? (
-                  <>
-                    <p className="flex items-baseline gap-2">
-                      {p.pricePrefix && <span className={cn("text-base", p.highlight ? "text-paper/60" : "text-ink-3")}>{p.pricePrefix}</span>}
-                      <span className="font-display text-5xl font-semibold tracking-[-0.035em] sm:text-6xl">{p.price}</span>
-                    </p>
-                    <p className={cn("mt-1 text-sm", p.highlight ? "text-paper/50" : "text-ink-3")}>{p.unit}</p>
-                  </>
-                ) : (
-                  <>
-                    <p className="font-display text-3xl font-semibold tracking-[-0.03em] sm:text-4xl">{p.unit}</p>
-                    <p className={cn("mt-1 text-sm", p.highlight ? "text-paper/50" : "text-ink-3")}>Efter samtalet</p>
-                  </>
-                )}
-              </div>
-              <p className={cn("mt-6 rounded-2xl p-4 text-sm leading-relaxed", p.highlight ? "bg-white/[0.06] text-paper/75" : "bg-ink/[0.04] text-ink-2")}>{p.forWho}</p>
-              <ul className="mt-6 flex-1 space-y-3">
+              <ul className="space-y-2.5">
                 {p.features.map((f) => (
-                  <li key={f} className={cn("flex gap-3 text-[0.9375rem]", p.highlight ? "text-paper/85" : "text-ink-2")}>
-                    <Check className={cn("mt-1", p.highlight ? "text-glow" : "text-sage")} /> {f}
+                  <li key={f} className="flex gap-3 text-[0.9375rem] text-ink-2">
+                    <Check className="mt-1 text-sage" /> {f}
                   </li>
                 ))}
               </ul>
-              <ButtonLink cta={site.cta.primary} variant={p.highlight ? "glow" : "ghost"} className="mt-8 w-full" />
-            </Reveal>
+              <div className="lg:text-right">
+                {p.price ? (
+                  <>
+                    <p>
+                      {p.pricePrefix && <span className="mr-2 text-base text-ink-3">{p.pricePrefix}</span>}
+                      <span className="font-display text-5xl font-semibold tracking-[-0.035em]">{p.price}</span>
+                    </p>
+                    <p className="mt-1 text-sm text-ink-3">{p.unit}</p>
+                  </>
+                ) : (
+                  <p className="font-display text-3xl font-semibold tracking-[-0.03em]">{p.unit}</p>
+                )}
+                <ButtonLink cta={site.cta.primary} variant={p.highlight ? "glow" : "ghost"} className="mt-5" />
+              </div>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
     </section>
 
@@ -85,7 +77,6 @@ const Pricing = () => (
       <div className="grid gap-4 md:grid-cols-3">
         {c.why.points.map((p, i) => (
           <Reveal key={p.title} delay={i * 80} className="surface-dark p-7">
-            <span className="font-mono text-xs text-glow">0{i + 1}</span>
             <h3 className="t-card mt-3 text-xl">{p.title}</h3>
             <p className="mt-2.5 leading-relaxed text-paper/65">{p.body}</p>
           </Reveal>
@@ -104,8 +95,7 @@ const Pricing = () => (
       <SectionHead heading={c.terms} />
       <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {c.terms.items.map((t, i) => (
-          <Reveal as="li" key={t.title} delay={i * 70} className="rounded-[24px] border border-border bg-background p-6">
-            <span className="font-mono text-xs text-ink-3">0{i + 1}</span>
+          <Reveal as="li" key={t.title} delay={i * 70} className="rounded-2xl border border-border bg-background p-6">
             <h3 className="t-card mt-3 text-lg">{t.title}</h3>
             <p className="mt-2 text-sm leading-relaxed text-ink-2">{t.body}</p>
           </Reveal>

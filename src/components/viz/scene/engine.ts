@@ -10,7 +10,7 @@
  */
 import * as THREE from "three";
 
-export type VenueId = "source" | "kafe" | "bar" | "grill";
+export type VenueId = "kafe" | "bar" | "grill";
 export type StageMode = "render" | "read";
 
 export interface StageState {
@@ -174,8 +174,16 @@ const faceTexture = (skin: string, brow: string, mood: number) =>
     ctx.fillRect(cx, 16, 1, 4);
     // mun
     ctx.fillStyle = "#7a3b34";
-    ctx.fillRect(cx - 2, 23, 5, 1);
-    if (mood) ctx.fillRect(cx + 3, 22, 1, 1);
+    if (mood) {
+      // brett leende med tänder
+      ctx.fillRect(cx - 3, 23, 7, 1);
+      ctx.fillRect(cx - 4, 22, 1, 1);
+      ctx.fillRect(cx + 4, 22, 1, 1);
+      ctx.fillStyle = "#f6efe6";
+      ctx.fillRect(cx - 2, 22, 5, 1);
+    } else {
+      ctx.fillRect(cx - 2, 23, 5, 1);
+    }
   });
 
 // ─── Geometri ────────────────────────────────────────────────────────────────
@@ -207,6 +215,8 @@ interface Look {
   skin: string;
   hair: string;
   hairLong?: boolean;
+  /** Håret uppsatt i knut. */
+  bun?: boolean;
   shirt: string;
   sleeves?: boolean;
   pants: string;
@@ -287,6 +297,7 @@ const makePerson = (look: Look): Person => {
   top.rotation.x = -0.28;
   head.add(at(top, 0, 0.145, -0.012));
   if (look.hairLong) head.add(at(box(0.23, 0.3, 0.09, hair, "person"), 0, 0.04, -0.09));
+  if (look.bun) head.add(at(tag(new THREE.Mesh(new THREE.IcosahedronGeometry(0.07, 0), hair), "person"), 0, 0.3, -0.07));
 
   const cap = new THREE.Group();
   cap.add(at(cyl(0.128, 0.132, 0.07, 10, capMat, "person"), 0, 0.235, 0));
@@ -321,24 +332,37 @@ interface Pose {
   twist: number;
   head: [number, number, number];
   talk: number;
+  /** Vinkar med vänster (1) eller höger (-1) arm. */
+  wave?: 1 | -1;
 }
 
 const REST: Pose = { l: [0.05, 0.08, -0.15], r: [0.05, -0.08, -0.15], lean: 0, twist: 0, head: [0, 0, 0], talk: 0 };
 
-// Bakom disken (ser mot +z). Slag: fråga, sänkt röst, fram under disken, som om inget hänt.
-const STAFF: Pose[] = [
-  { ...REST, l: [-0.2, 0.1, -0.5], r: [-0.2, -0.1, -0.5], head: [0.05, -0.25, 0] },
-  { l: [-0.9, 0.15, -0.3], r: [-1.25, 0.45, -2.1], lean: 0.3, twist: 0.12, head: [0.05, 0.45, 0.08], talk: 1 },
-  { l: [-0.4, 0.1, -0.5], r: [-1.15, -0.05, -0.25], lean: 0.2, twist: 0.22, head: [0.18, -0.15, -0.06], talk: 0.6 },
-  { l: [-0.75, -0.35, -1.75], r: [-0.75, 0.35, -1.75], lean: -0.05, twist: 0, head: [-0.06, -0.3, 0], talk: 0 },
+// Koreografin följer referensklippet: två i personalen skvallrar bakom disken, en gäst
+// kliver in, och båda byter till serviceleende. Fyra slag: skvallret, händerna, gästen, leendet.
+
+// Vänster bakom disken (ser mot +z, kollegan står till höger).
+const STAFF_A: Pose[] = [
+  { l: [-0.5, 0.1, -1.0], r: [-1.05, -0.25, -1.3], lean: 0.12, twist: 0.7, head: [0.04, 0.45, 0.06], talk: 1 },
+  { l: [-0.5, 0.1, -1.0], r: [-0.9, -0.2, -1.5], lean: 0.16, twist: 0.75, head: [0.06, 0.5, 0.08], talk: 1 },
+  { ...REST, l: [-0.25, 0.1, -0.6], r: [-0.25, -0.1, -0.6], twist: 0.05, head: [-0.04, -0.12, 0] },
+  { l: [-0.3, 0.12, -0.5], r: [-2.55, -0.4, -0.55], lean: -0.04, twist: -0.05, head: [-0.05, 0.05, -0.12], talk: 0.2, wave: -1 },
 ];
 
-// Framför disken (vänd mot −z).
+// Höger bakom disken, med något i händerna.
+const STAFF_B: Pose[] = [
+  { l: [-0.75, -0.3, -1.45], r: [-0.75, 0.3, -1.45], lean: 0.06, twist: -0.55, head: [0.02, -0.5, -0.05], talk: 0.5 },
+  { l: [-1.35, -0.3, -1.55], r: [-1.35, 0.3, -1.55], lean: 0.02, twist: -0.25, head: [0.08, -0.55, 0], talk: 2.2 },
+  { l: [-0.7, -0.3, -1.4], r: [-0.7, 0.3, -1.4], lean: 0, twist: 0, head: [-0.04, 0.1, 0], talk: 0 },
+  { l: [-2.55, 0.4, -0.55], r: [-0.6, 0.25, -1.3], lean: -0.04, twist: 0.05, head: [-0.05, -0.05, 0.12], talk: 0.2, wave: 1 },
+];
+
+// I dörren (vänd mot disken).
 const GUEST: Pose[] = [
-  { l: [0.05, 0.08, -0.2], r: [-1.2, -0.2, -0.9], lean: 0.1, twist: 0.1, head: [0.02, 0.2, 0.1], talk: 1 },
-  { l: [-0.9, 0.1, -0.4], r: [-0.9, -0.1, -0.4], lean: 0.3, twist: 0, head: [0.0, 0.1, 0], talk: 0 },
-  { l: [-0.5, 0.5, -1.9], r: [-0.5, -0.5, -1.9], lean: -0.06, twist: 0, head: [0.22, 0.05, 0], talk: 0.3 },
-  { l: [0.05, 0.1, -0.2], r: [-1.1, -0.05, -0.3], lean: 0.12, twist: -0.25, head: [0.0, -0.75, 0], talk: 1 },
+  { ...REST },
+  { ...REST },
+  { l: [0.05, 0.1, -0.2], r: [-0.25, -0.1, -0.5], lean: 0.02, twist: 0, head: [0.04, 0, 0.1], talk: 0 },
+  { l: [0.05, 0.1, -0.2], r: [-1.6, -0.3, -1.3], lean: 0.04, twist: 0, head: [0, 0, 0.06], talk: 0.3 },
 ];
 
 const damp = (cur: number, target: number, k: number) => cur + (target - cur) * k;
@@ -353,6 +377,11 @@ const applyPose = (p: Person, pose: Pose, t: number, k: number) => {
   };
   set(p.armL, pose.l, 1);
   set(p.armR, pose.r, -1);
+  if (pose.wave) {
+    const arm = pose.wave === 1 ? p.armL : p.armR;
+    arm.shoulder.rotation.z += Math.sin(t * 9 + p.phase) * 0.28 * k * 4;
+    arm.elbow.rotation.x += Math.sin(t * 9 + p.phase + 1) * 0.2 * k * 4;
+  }
   p.torso.rotation.x = damp(p.torso.rotation.x, pose.lean + breathe, k);
   p.torso.rotation.y = damp(p.torso.rotation.y, pose.twist, k);
   p.torso.position.y = 0.84 + breathe * 0.6;
@@ -382,6 +411,13 @@ const room = (g: THREE.Group, floor: THREE.Texture, wall: THREE.Texture, lower?:
   g.add(at(box(0.1, 3.2, 9, lambert(0, wall)), 3.4, 1.6, 0));
   g.add(at(box(9, 3.2, 0.1, lambert(0, wall)), 0, 1.6, 4.4));
   if (lower) g.add(at(box(9, 1.0, 0.04, lambert(0, lower)), 0, 0.5, -2.23));
+  // dörren gästen kommer in genom: ljus utifrån och en mörk karm
+  const daylight = new THREE.MeshBasicMaterial({ color: 0xfff1d0 });
+  g.add(at(tag(new THREE.Mesh(new THREE.BoxGeometry(1.15, 2.25, 0.04), daylight), "env"), 0.9, 1.12, 4.33));
+  const frame = lambert("#2a211c");
+  g.add(at(box(0.09, 2.35, 0.1, frame), 0.28, 1.17, 4.3));
+  g.add(at(box(0.09, 2.35, 0.1, frame), 1.52, 1.17, 4.3));
+  g.add(at(box(1.33, 0.1, 0.1, frame), 0.9, 2.3, 4.3));
 };
 
 const counter = (g: THREE.Group, front: THREE.Material, top: THREE.Material) => {
@@ -394,36 +430,6 @@ const shelf = (g: THREE.Group, y: number, mat: THREE.Material, w = 2.6) => g.add
 const plate = (g: THREE.Group) => g.add(at(cyl(0.13, 0.1, 0.02, 10, lambert("#f4efe6"), "prop"), 0, 0.01, 0));
 
 const VENUES: Record<VenueId, VenueSpec> = {
-  // Referensklippets lokal: ett bageri någon annanstans.
-  source: {
-    bg: 0x9fb2b6,
-    hemi: [0xe8f2f4, 0x58656a, 1.25],
-    sun: [0xffffff, 1.5],
-    staff: { shirt: "#f1eee6", apron: "#2f6f72", cap: "#f1eee6" },
-    guestShirt: "#7b4b6a",
-    build(g) {
-      room(
-        g,
-        makeTexture(32, 32, tiles("#d9d6cc", "#b9c3c3", "#8f9a9b", 4), [6, 6]),
-        makeTexture(32, 32, tiles("#e6ecec", "#dfe7e7", "#b4c0c1", 4), [9, 4]),
-      );
-      counter(g, lambert("#e9e2d0"), lambert("#f7f4ec"));
-      g.add(at(box(1.1, 0.34, 0.5, lambert("#cfe3e6", undefined, { transparent: true, opacity: 0.5 })), -1.05, 1.21, -0.3));
-      const shelfMat = lambert("#c9b48c");
-      const loaf = lambert("#b9772f");
-      for (const y of [1.25, 1.75, 2.25]) {
-        shelf(g, y, shelfMat);
-        for (let i = 0; i < 6; i++) g.add(at(box(0.28, 0.14, 0.16, loaf), -1.35 + i * 0.42, y + 0.1, -2.1));
-      }
-      g.add(at(box(1.3, 0.34, 0.03, lambert(0, makeTexture(64, 16, sign("BAKERY", "#2f6f72", "#f7f4ec")))), 1.9, 2.45, -2.22));
-      const prop = new THREE.Group();
-      plate(prop);
-      const bread = box(0.2, 0.11, 0.12, loaf, "prop");
-      prop.add(at(bread, 0, 0.075, 0));
-      return prop;
-    },
-  },
-
   kafe: {
     bg: 0xe6d6bd,
     hemi: [0xfff1dc, 0x6b4e36, 1.25],
@@ -542,14 +548,14 @@ const VENUES: Record<VenueId, VenueSpec> = {
 // ─── Kamera per slag ─────────────────────────────────────────────────────────
 
 const CAMS: { pos: [number, number, number]; look: [number, number, number]; fov: number }[] = [
-  // Krok: helbild snett från vänster, båda syns
-  { pos: [-0.75, 1.68, 4.15], look: [0.1, 1.12, -0.2], fov: 38 },
-  // Upplägg: nära på den bakom disken, över gästens axel
-  { pos: [1.2, 1.56, 0.85], look: [-0.42, 1.42, -1.0], fov: 36 },
-  // Vändning: produkten skjuts fram över disken
-  { pos: [-1.55, 1.5, 1.25], look: [-0.05, 1.15, -0.4], fov: 35 },
-  // Poäng: motbild på gästen, sedd bakifrån disken
-  { pos: [0.3, 1.6, -1.85], look: [0.5, 1.4, 0.72], fov: 38 },
+  // Skvallret: tvåbild snett framifrån, båda bakom disken
+  { pos: [1.05, 1.52, 1.45], look: [-0.5, 1.3, -1.0], fov: 37 },
+  // Händerna: nära på den som jobbar, sedd längs disken
+  { pos: [0.8, 1.5, 0.7], look: [-0.02, 1.34, -1.0], fov: 33 },
+  // Gästen: över disken mot dörren
+  { pos: [-0.45, 1.34, -0.7], look: [0.9, 1.18, 3.5], fov: 40 },
+  // Leendet: rakt framifrån, båda vinkar
+  { pos: [-0.4, 1.5, 3.0], look: [-0.4, 1.42, -1.0], fov: 44 },
 ];
 
 // ─── Slutpass: kvantisering och raster ───────────────────────────────────────
@@ -593,17 +599,19 @@ export const createStage = (canvas: HTMLCanvasElement, initial: StageState): Sta
   sun.position.set(2.2, 4, 3);
   scene.add(hemi, sun);
 
-  const staff = makePerson({ skin: "#e3b08c", hair: "#3a2416", shirt: "#ffffff", pants: "#2a2622", apron: "#ffffff", cap: "#ffffff", mood: 1 });
-  staff.root.position.set(-0.4, 0, -1.0);
-  const guest = makePerson({ skin: "#c98e63", hair: "#1c1410", hairLong: true, shirt: "#c9662f", sleeves: true, pants: "#3b4252" });
-  guest.root.position.set(0.5, 0, 0.72);
-  guest.root.rotation.y = Math.PI * 0.94;
-  scene.add(staff.root, guest.root);
+  const staff = makePerson({ skin: "#e8b796", hair: "#c9a25e", bun: true, shirt: "#ffffff", pants: "#2a2622", apron: "#ffffff", cap: "#ffffff", mood: 1 });
+  staff.root.position.set(-0.78, 0, -1.0);
+  const staff2 = makePerson({ skin: "#c99873", hair: "#1c1410", shirt: "#ffffff", pants: "#2a2622", apron: "#ffffff", cap: "#1c1a1c", mood: 1 });
+  staff2.root.position.set(-0.02, 0, -1.0);
+  const guest = makePerson({ skin: "#e3b08c", hair: "#7a4a2a", hairLong: true, shirt: "#c9662f", sleeves: true, pants: "#3b4252" });
+  guest.root.position.set(0.9, 0, 3.55);
+  guest.root.rotation.y = Math.PI;
+  scene.add(staff.root, staff2.root, guest.root);
 
   let venueGroup: THREE.Group | null = null;
   let prop: THREE.Object3D | null = null;
   const propAnchor = new THREE.Group();
-  propAnchor.position.set(-0.05, 1.04, -0.12);
+  propAnchor.position.set(0.42, 1.04, -0.18);
   scene.add(propAnchor);
 
   const state: StageState = { ...initial };
@@ -670,8 +678,11 @@ export const createStage = (canvas: HTMLCanvasElement, initial: StageState): Sta
     staff.shirtMat.color.set(spec.staff.shirt);
     staff.apron.visible = !!spec.staff.apron;
     if (spec.staff.apron) staff.apronMat.color.set(spec.staff.apron);
-    staff.cap.visible = !!spec.staff.cap;
-    if (spec.staff.cap) staff.capMat.color.set(spec.staff.cap);
+    staff.cap.visible = false;
+    staff2.shirtMat.color.set(spec.staff.shirt);
+    staff2.apron.visible = !!spec.staff.apron;
+    if (spec.staff.apron) staff2.apronMat.color.set(spec.staff.apron);
+    staff2.capMat.color.set(spec.staff.cap ?? "#1c1a1c");
     guest.shirtMat.color.set(spec.guestShirt);
     applyMode();
   };
@@ -684,17 +695,14 @@ export const createStage = (canvas: HTMLCanvasElement, initial: StageState): Sta
     const beat = ((state.beat % 4) + 4) % 4;
     const read = state.mode === "read";
 
-    applyPose(staff, STAFF[beat], t, 0.14);
-    applyPose(guest, GUEST[beat], t, 0.14);
+    applyPose(staff, STAFF_A[beat], t, 0.16);
+    applyPose(staff2, STAFF_B[beat], t, 0.16);
+    applyPose(guest, GUEST[beat], t, 0.16);
 
-    // rekvisitan kommer fram i sista slaget
+    // rekvisitan står på disken hela tiden, som i referensen
     const since = t - beatAt;
-    const show = beat >= 2 || read;
-    const s = show ? (beat === 2 ? Math.min(1, since * 3.2) : 1) : 0;
-    const bounce = beat === 2 && !read ? 1 + Math.sin(Math.min(1, since * 2.2) * Math.PI) * 0.35 : 1;
-    const scale = read ? 1.5 : (0.001 + s * 1.35) * bounce;
-    propAnchor.scale.setScalar(damp(propAnchor.scale.x, scale, 0.3));
-    propAnchor.rotation.y = read ? t * 0.4 : Math.sin(t * 1.2) * 0.15;
+    propAnchor.scale.setScalar(read ? 1.5 : 1.3);
+    propAnchor.rotation.y = read ? t * 0.4 : 0.3;
 
     // kamera: hårda klipp mellan slagen, lätt handhållen rörelse
     const cam = read ? { pos: [2.3, 2.5, 3.3] as const, look: [-0.1, 0.95, -0.5] as const, fov: 40 } : CAMS[beat];
@@ -703,7 +711,7 @@ export const createStage = (canvas: HTMLCanvasElement, initial: StageState): Sta
     camera.position.set(
       cam.pos[0] + Math.sin(t * 0.9) * 0.025 * sway + orbit,
       cam.pos[1] + Math.sin(t * 1.3 + 1) * 0.018 * sway,
-      cam.pos[2] + Math.cos(t * 0.7) * 0.02 * sway - Math.min(since, 2.6) * 0.035 * sway,
+      cam.pos[2] + Math.cos(t * 0.7) * 0.02 * sway - Math.min(since, 2.6) * 0.03 * sway * (beat === 2 ? -1 : 1),
     );
     look.set(cam.look[0], cam.look[1], cam.look[2]);
     camera.lookAt(look);

@@ -2,45 +2,45 @@ import type { SiteContent } from "./types";
 
 export const site: SiteContent = {
   description:
-    "LeTrend gör datadriven TikTok-marknadsföring för restauranger, kaféer och barer. Ni filmar själva med mobilen, vi vet vad som ska filmas.",
+    "LeTrend hjälper restauranger, kaféer och barer att göra TikTok-klipp som fungerar. Ni filmar själva med mobilen, vi står för idéerna och planen.",
   cta: {
     primary: { label: "Boka ett samtal", to: "/kom-igang" },
     secondary: { label: "Så funkar det", to: "/sa-funkar-det" },
   },
-  trust: ["Ingen bindningstid", "Månadsvis kortbetalning", "En content manager per kund"],
+  trust: ["Ingen bindningstid", "Månadsvis kortbetalning", "Egen content manager"],
   nav: {
     groups: [
       {
         label: "Tjänsten",
         items: [
-          { label: "Så funkar det", blurb: "Från klipp utomlands till er disk", to: "/sa-funkar-det" },
-          { label: "Världsmotorn", blurb: "Systemet som hittar klipp som fungerar", to: "/varldsmotorn" },
-          { label: "Originalitet", blurb: "Vad vi lånar och vad vi aldrig tar", to: "/originalitet" },
-          { label: "Exempel", blurb: "Så kan ett koncept se ut", to: "/exempel" },
-          { label: "LeTrend Lab", blurb: "Det vi bygger på just nu", to: "/labbet" },
+          { label: "Så funkar det", blurb: "Från trend utomlands till er lokal", to: "/sa-funkar-det" },
+          { label: "Världsmotorn", blurb: "Klipp som redan fungerat, sorterade", to: "/varldsmotorn" },
+          { label: "Originalitet", blurb: "Vad vi lånar och vad vi aldrig rör", to: "/originalitet" },
+          { label: "Exempel", blurb: "Koncept för riktiga ställen", to: "/exempel" },
+          { label: "LeTrend Lab", blurb: "Pågående arbete under huven", to: "/labbet" },
         ],
       },
       {
         label: "Plattformen",
         items: [
           { label: "Översikt", blurb: "Appen, studion och motorn", to: "/plattformen" },
-          { label: "Planen", blurb: "Platser, dagar och alternativ i ordning", to: "/plattformen/planen" },
-          { label: "Koncept", blurb: "Scen för scen, med repliker", to: "/plattformen/koncept" },
-          { label: "Inspelning", blurb: "Klippmallar som håller scenlängderna", to: "/plattformen/inspelning" },
-          { label: "Uppföljning", blurb: "Hur det gick, klipp för klipp", to: "/plattformen/uppfoljning" },
+          { label: "Planen", blurb: "Platser, dagar och alternativ", to: "/plattformen/planen" },
+          { label: "Koncept", blurb: "Scen för scen, med repliker och text", to: "/plattformen/koncept" },
+          { label: "Inspelning", blurb: "Klippmallen som håller längderna", to: "/plattformen/inspelning" },
+          { label: "Uppföljning", blurb: "Publicerade klipp, nyast först", to: "/plattformen/uppfoljning" },
           { label: "Content manager", blurb: "Människan som ansvarar för er", to: "/plattformen/content-manager" },
         ],
       },
       {
         label: "Jämför",
         items: [
-          { label: "LeTrend eller contentbyrå", blurb: "Samma hantverk, ingen filmare på plats", to: "/jamfor/contentbyra" },
-          { label: "LeTrend eller göra själv", blurb: "Ni filmar ändå. Nu vet ni vad.", to: "/jamfor/gora-sjalv" },
-          { label: "LeTrend eller UGC-kreatörer", blurb: "Er egen personal framför kameran", to: "/jamfor/ugc-kreatorer" },
-          { label: "För restauranger", blurb: "TikTok från kök och matsal", to: "/for/restauranger" },
-          { label: "För kaféer", blurb: "TikTok vid disken och kaffemaskinen", to: "/for/kafeer" },
-          { label: "För barer", blurb: "TikTok bakom bardisken", to: "/for/barer" },
-          { label: "För kedjor", blurb: "Flera enheter, samma ordning", to: "/for/kedjor" },
+          { label: "LeTrend eller contentbyrå", blurb: "Samma idéarbete, ingen filmare på plats", to: "/jamfor/contentbyra" },
+          { label: "LeTrend eller göra själv", blurb: "Ni filmar ändå, nu med en plan", to: "/jamfor/gora-sjalv" },
+          { label: "LeTrend eller UGC-kreatörer", blurb: "Er personal framför kameran", to: "/jamfor/ugc-kreatorer" },
+          { label: "För restauranger", blurb: "Klipp från kök och matsal", to: "/for/restauranger" },
+          { label: "För kaféer", blurb: "Klipp vid disken och maskinen", to: "/for/kafeer" },
+          { label: "För barer", blurb: "Klipp bakom bardisken", to: "/for/barer" },
+          { label: "För kedjor", blurb: "Flera enheter, en ordning", to: "/for/kedjor" },
         ],
       },
     ],
@@ -51,7 +51,7 @@ export const site: SiteContent = {
   },
   footer: {
     blurb:
-      "LeTrend gör TikTok-marknadsföring för restauranger, kaféer och barer. Ni filmar själva i er lokal. Vi väljer vad, scen för scen, och håller ordning på planen.",
+      "LeTrend hjälper restauranger, kaféer och barer att göra TikTok-klipp som fungerar. Ni filmar själva i er lokal. Vi väljer vad, scen för scen, och håller ordning på planen.",
     location: "Uppsala, Sverige",
     email: "hej@letrend.se",
     columns: [
@@ -77,7 +77,7 @@ export const site: SiteContent = {
         ],
       },
       {
-        title: "Jämför och för vem",
+        title: "Jämför och branscher",
         links: [
           { label: "Jämfört med contentbyrå", to: "/jamfor/contentbyra" },
           { label: "Jämfört med att göra själv", to: "/jamfor/gora-sjalv" },
@@ -101,6 +101,6 @@ export const site: SiteContent = {
   },
   closing: {
     title: "Ni filmar. Vi vet vad.",
-    body: "Berätta om ert ställe, så visar vi hur en plan kan se ut för er. Ni får en offert efteråt, utan bindningstid.",
+    body: "Berätta om ert ställe, så visar vi hur en plan kan se ut. Ni får en offert efteråt, utan bindningstid.",
   },
 };

@@ -108,15 +108,20 @@
   }
 }
 
-/* ─── 2026 ─────────────────────────────────────────────────────────────── */
+/* ─── 2026 ───────────────────────────────────────────────────────────────
+   Formspråk: klippbordet. Sajten ska se ut som bordet där ett klipp blir till:
+   utskrivna bildrutor, tejp, frilagda människor och content managerns tuschanteckningar.
+   - Rubriker i Bricolage Grotesque: kantig grotesk, och namnet är arbetssättet (bricolage).
+   - Brödtext i Schibsted Grotesk: nordisk tidningsgrotesk, lugn bredvid bilderna.
+   - Caveat bara för handskrivna anteckningar, aldrig för information man måste kunna läsa.
+   - En accent (glöd). Honung och salvia används bara för de tre facken.
+   - Hård skugga och lätt lutning betyder "utskrift på bordet". Används på bilder, inte på allt.
+   ──────────────────────────────────────────────────────────────────────── */
 @layer base {
   html {
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
-  }
-  body {
-    font-feature-settings: "ss01", "cv11";
   }
   ::selection {
     background: hsl(var(--glow));
@@ -154,50 +159,82 @@
     @apply text-[1.0625rem] leading-relaxed text-ink-2 sm:text-lg;
     text-wrap: pretty;
   }
+  /* Anteckning ovanför en rubrik, skriven som med tusch. */
   .eyebrow {
-    @apply inline-flex items-center gap-2 font-mono text-[0.6875rem] font-medium uppercase tracking-[0.14em] text-ink-2;
-  }
-  .eyebrow::before {
-    content: "";
-    @apply h-1.5 w-1.5 rounded-full bg-glow;
+    @apply inline-block font-hand text-[1.5rem] font-semibold leading-none text-glow;
+    transform: rotate(-2deg);
+    transform-origin: left bottom;
   }
   .on-dark .eyebrow {
-    @apply text-paper/60;
+    @apply text-honey;
+  }
+  .hand {
+    @apply font-hand font-semibold leading-[1.05];
   }
   .on-dark .lede {
     @apply text-paper/70;
   }
   .surface {
-    @apply rounded-[28px] border border-border bg-paper;
+    @apply rounded-2xl border border-border bg-paper;
   }
   .surface-dark {
-    @apply rounded-[28px] border border-white/10 bg-espresso-2 text-paper;
+    @apply rounded-2xl border border-white/10 bg-espresso-2 text-paper;
   }
   .chip {
-    @apply inline-flex items-center gap-1.5 rounded-full border border-border bg-paper px-3 py-1 text-xs font-medium text-ink-2;
+    @apply inline-flex items-center gap-1.5 rounded-md bg-ink/[0.06] px-2.5 py-1 text-xs font-semibold text-ink-2;
   }
   .on-dark .chip {
-    @apply border-white/15 bg-white/5 text-paper/80;
+    @apply bg-white/10 text-paper/80;
   }
   .mono-label {
-    @apply font-mono text-[0.625rem] font-medium uppercase tracking-[0.14em];
+    @apply text-[0.6875rem] font-semibold;
+  }
+  /* Utskrift på bordet: vit kant, hård skugga, lätt lutning via --tilt. */
+  .print {
+    @apply bg-paper p-2 shadow-[5px_6px_0_0_rgba(31,26,20,0.9)];
+    transform: rotate(var(--tilt, 0deg));
+  }
+  .on-dark .print {
+    @apply shadow-[5px_6px_0_0_rgba(0,0,0,0.55)];
+  }
+  /* Tejpbit över övre kanten på en utskrift. */
+  .tape::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: -0.7rem;
+    width: 5.5rem;
+    height: 1.5rem;
+    transform: translateX(-50%) rotate(-3deg);
+    background: hsl(var(--honey) / 0.78);
+    box-shadow: 0 1px 0 rgba(0, 0, 0, 0.08);
+    z-index: 2;
+  }
+  /* Frilagd bild som klistermärke: vit kontur och hård skugga. */
+  .sticker {
+    filter: drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff)
+      drop-shadow(5px 6px 0 rgba(31, 26, 20, 0.85));
+    transform: rotate(var(--tilt, 0deg));
+  }
+  /* Överstrykning med tusch bakom ett ord. */
+  .mark {
+    background: linear-gradient(104deg, transparent 0.4em, hsl(var(--glow) / 0.9) 0.4em, hsl(var(--glow) / 0.9) calc(100% - 0.3em), transparent calc(100% - 0.3em));
+    background-size: 100% 0.42em;
+    background-position: 0 88%;
+    background-repeat: no-repeat;
+    padding: 0 0.12em;
   }
 }
 
 @layer utilities {
-  .grain {
-    position: relative;
-    isolation: isolate;
+  /* Skalar en yta som ritats 390 px bred till sin behållares bredd. */
+  .fit-390 {
+    scale: 0.8;
   }
-  .grain::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    opacity: 0.5;
-    mix-blend-mode: soft-light;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  @supports (scale: tan(atan2(1px, 1px))) {
+    .fit-390 {
+      scale: tan(atan2(100cqw, 390px));
+    }
   }
   .pixelated {
     image-rendering: pixelated;
@@ -211,16 +248,16 @@
   }
 }
 
-/* Reveal: bara när JS finns, så att förrenderad HTML alltid är läsbar. */
-.js .reveal {
+/* Inget tonas in av slentrian. Bara klistermärken och utskrifter (.pop) landar på bordet. */
+.js .pop {
   opacity: 0;
-  transform: translateY(18px);
-  transition: opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transform: rotate(calc(var(--tilt, 0deg) - 6deg)) scale(0.92);
+  transition: opacity 0.35s ease-out, transform 0.5s cubic-bezier(0.2, 1.4, 0.4, 1);
   transition-delay: var(--reveal-delay, 0ms);
 }
-.js .reveal.is-in {
+.js .pop.is-in {
   opacity: 1;
-  transform: none;
+  transform: rotate(var(--tilt, 0deg));
 }
 
 @keyframes marquee-x {
@@ -248,7 +285,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .js .reveal { opacity: 1; transform: none; transition: none; }
+  .js .pop { opacity: 1; transform: rotate(var(--tilt, 0deg)); transition: none; }
   .marquee-x, .pulse-dot { animation: none; }
 }
 

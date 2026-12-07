@@ -36,7 +36,7 @@ const FaqPage = () => (
         </div>
       </div>
     </section>
-    <div className="bg-paper pt-3 sm:pt-4">
+    <div>
       <Closing />
     </div>
   </Layout>

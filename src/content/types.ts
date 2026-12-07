@@ -49,7 +49,19 @@ export interface Faq {
 export type Lane = "som-det-ar" | "anpassa" | "bygg-om";
 
 /** Vilken produktskärm som visas bredvid texten. */
-export type MockId = "nu" | "koncept" | "plan" | "resultat" | "bibliotek";
+export type MockId = "nu" | "koncept" | "inspelning" | "plan" | "resultat" | "bibliotek";
+
+/**
+ * Bild i en produktskärm. Tekniskt fält: ändra inte.
+ * bar*, klockan*, ute*: stillbilder ur Elviras klipp. render*: lågpoly-förhandsvisningar. foto*: bildbank.
+ */
+export type ImageId =
+  | "barSkvaller" | "barShaker" | "barGast" | "barVinkar"
+  | "klockanKock" | "klockanSpringer" | "klockanBar" | "klockanBar2"
+  | "utePizza" | "uteSpritz" | "uteRakor"
+  | "renderBar0" | "renderBar1" | "renderBar2" | "renderBar3"
+  | "renderKafe0" | "renderKafe2" | "renderKafe3" | "renderGrill0" | "renderGrill3"
+  | "fotoKockar" | "fotoKokEld" | "fotoKokSkratt" | "fotoBarista" | "fotoBaristor" | "fotoBar" | "fotoKeps" | "fotoKram";
 
 export interface CompareTable {
   /** Kolumnrubriker, t.ex. ["Contentbyrå", "Frilansare", "Göra själv", "LeTrend"]. */
@@ -94,31 +106,42 @@ export interface SiteContent {
 
 export interface HomeContent {
   seo: Seo;
-  hero: Hero & { chips: string[] };
-  /** Rullande rad under hjälten: korta trendnotiser, 8–10 st. */
-  ticker: { label: string; items: string[] };
+  /**
+   * chips: tre korta trygghetsrader. notes: handskrivna anteckningar vid bilderna, högst 4 ord var:
+   * source står vid det riktiga klippet, yours vid lågpoly-versionen av samma scen.
+   */
+  hero: Hero & { chips: string[]; notes: { source: string; yours: string } };
   /** Vad LeTrend är, i klartext. Tre delar: motorn, content managern, appen. */
-  what: Heading & { pillars: Item[] };
+  /** photoNote: handskriven rad vid fotot på någon som filmar, högst 5 ord. */
+  what: Heading & { pillars: Item[]; photoNote: string };
+  /** Människorna bakom: content managers. notes: två handskrivna rader vid fotona, högst 5 ord var. */
+  people: Heading & { notes: string[]; cta: Cta };
   engine: Heading & { points: Item[]; cta: Cta };
   /**
-   * Samma koncept, flera lokaler. Texten runt 3D-scenen.
-   * Scenen har alltid två personer vid en disk och en rekvisita, i fyra slag.
+   * Samma idé i en annan lokal. Tre rutor i bredd: ett riktigt klipp (Elviras i Uppsala, två i
+   * personalen skvallrar bakom baren när en gäst kliver in), det motorn läser ut ur klippet, och
+   * samma scen som lågpoly-rendering i en annan lokal. Renderingen är det kunden ska spela in.
    */
   modulation: Heading & {
     conceptTitle: string;
-    /** Referensklippet idén kommer ifrån (en annan verksamhet i ett annat land). */
-    source: { label: string; caption: string };
-    /** Etiketter för de tre lägena: referensen, läsningen, er version. */
+    /** label: var klippet kommer ifrån. caption: en mening om vad som händer i klippet. credit: källraden, ändra inte. */
+    source: { label: string; caption: string; credit: string };
+    /** Rubriker under de tre rutorna, 1–3 ord. */
     modes: { source: string; read: string; yours: string };
-    /** Det som läses ut ur referensen, 4–5 korta etiketter som ritas i scenen. */
+    /** Handskrivna anteckningar under rutorna, högst 5 ord var. */
+    notes: { source: string; read: string; yours: string };
+    /** Det som läses ut ur referensen, 4–5 etiketter på högst 2 ord som ritas över klippet. */
     readTags: string[];
+    /** caption: en mening om hur scenen ser ut i den lokalen. prop: det som står på disken. */
     venues: { id: "kafe" | "bar" | "grill"; label: string; caption: string; prop: string }[];
-    /** Fyra slag: Krok, Upplägg, Vändning, Poäng. */
+    /** Exakt fyra slag i klippets ordning: skvallret, händerna som jobbar vidare, gästen i dörren, leendet. */
     beats: { label: string; body: string }[];
-    /** Två manus för samma scen. subtitles: en rad per slag (fyra). */
+    /** Två manus för samma scen. subtitles: text i bild, en rad per slag (exakt fyra), högst 42 tecken. */
     scripts: { id: string; label: string; subtitles: string[] }[];
     venueLabel: string;
     scriptLabel: string;
+    controls: { play: string; pause: string };
+    /** En eller två meningar om att renderingen visar vad som ska spelas in. */
     labNote: string;
     cta: Cta;
   };
@@ -399,6 +422,7 @@ export interface DemoScene {
   line?: string;
   /** Text i bild, om någon. */
   onScreen?: string;
+  image?: ImageId;
 }
 
 export interface DemoConcept {
@@ -407,16 +431,20 @@ export interface DemoConcept {
   premise: string;
   /** Varför det fungerar, en mening. */
   why: string;
-  /** T.ex. "Sågs först i Storbritannien". */
+  /** Var idén kommer ifrån, 2–4 ord. Påstå inget land som inte är känt. */
   origin: string;
   lane: Lane;
   people: number;
   minutes: number;
+  /** Omslagsbild: en stillbild ur det färdiga klippet, eller en förhandsvisning om det inte är filmat än. */
+  image: ImageId;
+  /** Referensens bild, när konceptet visar referens och förhandsvisning bredvid varandra. */
+  reference?: ImageId;
   scenes: DemoScene[];
 }
 
 export interface DemoSlot {
-  /** T.ex. "Tors 10 dec". */
+  /** Veckodag, t.ex. "Tors". */
   day: string;
   status: "gjord" | "nu" | "kommande";
   conceptId: string;
@@ -424,12 +452,14 @@ export interface DemoSlot {
   alternativeIds?: string[];
 }
 
+/** Ett publicerat klipp. Siffrorna är klippens offentliga siffror: ändra dem inte. */
 export interface DemoResult {
   title: string;
   day: string;
   views: string;
   likes: string;
   fromPlan: boolean;
+  image: ImageId;
 }
 
 export interface DemoLibraryClip {
@@ -440,38 +470,53 @@ export interface DemoLibraryClip {
   age: string;
   lane: Lane;
   requires: string[];
+  image: ImageId;
 }
 
 export interface DemoContent {
-  /** Påhittad verksamhet som bara finns i skärmarna. */
-  business: { name: string; type: string; city: string };
-  cm: { name: string };
+  /** Verksamheten i skärmarna: Elviras i Uppsala, med deras riktiga klipp. */
+  business: { name: string; type: string; city: string; handle: string };
   /** T.ex. "Tisdag och torsdag". */
   pace: string;
   concepts: DemoConcept[];
   plan: DemoSlot[];
   results: DemoResult[];
   library: DemoLibraryClip[];
+  /** Inspelningsskärmen: vilken scen som spelas in just nu (index i konceptets scener). */
+  recording: { conceptId: string; scene: number; hint: string };
   /** Etiketter i skärmarna. */
   labels: {
     now: string;
+    plan: string;
     next: string;
     done: string;
-    choose: string;
+    openConcept: string;
     swap: string;
     decline: string;
     filmBy: string;
+    people: string;
+    minutes: string;
+    preview: string;
+    reference: string;
+    yourVersion: string;
+    why: string;
     openTemplate: string;
     scenes: string;
-    lines: string;
-    onScreen: string;
+    sceneOf: string;
+    guide: string;
     howItWent: string;
+    week: string;
+    weekScore: string;
+    views: string;
     fromPlan: string;
     own: string;
     library: string;
+    fit: string;
     ask: string;
     askPlaceholder: string;
     makeConcept: string;
+    cmLabel: string;
+    /** Källrad under skärmarna. Tekniskt fält: ändra inte. */
     sampleData: string;
   };
   laneNames: Record<Lane, string>;
