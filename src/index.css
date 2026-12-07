@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -6,8 +5,8 @@
 
 @layer base {
   :root {
-    --background: 35 30% 94%;        /* #F4F0EA warm linen */
-    --foreground: 28 30% 10%;        /* #1F1610 soft ink */
+    --background: 36 33% 95%;        /* #F6F2EC warm linen */
+    --foreground: 24 22% 8%;         /* #191410 ink */
 
     --card: 35 35% 97%;              /* #FDFAF6 warm white */
     --card-foreground: 28 30% 10%;
@@ -27,7 +26,7 @@
     --accent: 28 45% 48%;            /* #B27A42 warm caramel */
     --accent-foreground: 35 35% 97%;
 
-    --brand: 24 38% 30%;             /* #6B4A2E warm cocoa */
+    --brand: 22 28% 11%;             /* #241A14 espresso */
     --brand-foreground: 35 35% 97%;
 
     --sage: 150 18% 42%;             /* #587A64 muted eucalyptus */
@@ -44,11 +43,21 @@
     --destructive: 0 65% 55%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 28 14% 76%;
+    --border: 30 16% 84%;
     --input: 28 14% 76%;
     --ring: 28 45% 48%;
 
     --radius: 0.75rem;
+
+    /* 2026: glöd (signal), honung, hårlinje */
+    --glow: 14 100% 57%;             /* #FF5A24 persimmon */
+    --glow-soft: 18 100% 93%;
+    --honey: 42 96% 62%;             /* #FBC43F */
+    --espresso: 22 28% 11%;
+    --espresso-2: 22 22% 16%;
+    --paper: 40 45% 98%;
+    --ink-2: 26 12% 34%;             /* brödtext, dämpad */
+    --ink-3: 28 10% 50%;
 
     --sidebar-background: 35 30% 94%;
     --sidebar-foreground: 28 30% 10%;
@@ -71,7 +80,7 @@
   }
 }
 
-/* Gumroad-style utilities */
+/* Hårda skuggor och ramar: används av demosidan /d/:token */
 @layer utilities {
   .border-thick {
     border-width: 2px;
@@ -99,69 +108,151 @@
   }
 }
 
-@keyframes tiktok-feed-scroll {
-  0% {
-    transform: translateY(0);
+/* ─── 2026 ─────────────────────────────────────────────────────────────── */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
   }
-  100% {
-    transform: translateY(-50%);
+  body {
+    font-feature-settings: "ss01", "cv11";
   }
-}
-
-@keyframes tiktok-burst {
-  0%,
-  18% {
-    opacity: 0;
-    transform: translateY(8px) scale(0.96);
+  ::selection {
+    background: hsl(var(--glow));
+    color: hsl(var(--foreground));
   }
-  24%,
-  56% {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-  72%,
-  100% {
-    opacity: 0;
-    transform: translateY(-8px) scale(0.98);
+  :focus-visible {
+    outline: 2px solid hsl(var(--glow));
+    outline-offset: 3px;
+    border-radius: 6px;
   }
 }
 
-.tiktok-feed-scroll-fast {
-  animation: tiktok-feed-scroll 8s linear infinite;
-  will-change: transform;
+@layer components {
+  .wrap {
+    @apply mx-auto w-full max-w-[1200px] px-5 sm:px-8;
+  }
+  .t-display {
+    @apply font-display font-semibold tracking-[-0.022em];
+    line-height: 1.0;
+    font-variation-settings: "opsz" 96;
+    text-wrap: balance;
+  }
+  .t-section {
+    @apply font-display font-semibold tracking-[-0.02em];
+    line-height: 1.04;
+    font-variation-settings: "opsz" 72;
+    text-wrap: balance;
+  }
+  .t-card {
+    @apply font-display font-semibold tracking-[-0.012em];
+    line-height: 1.14;
+    font-variation-settings: "opsz" 32;
+  }
+  .lede {
+    @apply text-[1.0625rem] leading-relaxed text-ink-2 sm:text-lg;
+    text-wrap: pretty;
+  }
+  .eyebrow {
+    @apply inline-flex items-center gap-2 font-mono text-[0.6875rem] font-medium uppercase tracking-[0.14em] text-ink-2;
+  }
+  .eyebrow::before {
+    content: "";
+    @apply h-1.5 w-1.5 rounded-full bg-glow;
+  }
+  .on-dark .eyebrow {
+    @apply text-paper/60;
+  }
+  .on-dark .lede {
+    @apply text-paper/70;
+  }
+  .surface {
+    @apply rounded-[28px] border border-border bg-paper;
+  }
+  .surface-dark {
+    @apply rounded-[28px] border border-white/10 bg-espresso-2 text-paper;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-border bg-paper px-3 py-1 text-xs font-medium text-ink-2;
+  }
+  .on-dark .chip {
+    @apply border-white/15 bg-white/5 text-paper/80;
+  }
+  .mono-label {
+    @apply font-mono text-[0.625rem] font-medium uppercase tracking-[0.14em];
+  }
 }
 
-.tiktok-feed-scroll-slow {
-  animation: tiktok-feed-scroll 15s linear infinite;
-  will-change: transform;
+@layer utilities {
+  .grain {
+    position: relative;
+    isolation: isolate;
+  }
+  .grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.5;
+    mix-blend-mode: soft-light;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .pixelated {
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+  }
+  .mask-fade-x {
+    mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  }
+  .mask-fade-b {
+    mask-image: linear-gradient(to bottom, #000 70%, transparent);
+  }
 }
 
-.tiktok-follower-burst {
+/* Reveal: bara när JS finns, så att förrenderad HTML alltid är läsbar. */
+.js .reveal {
   opacity: 0;
-  animation: tiktok-burst 4.8s ease-in-out infinite;
-  will-change: transform, opacity;
+  transform: translateY(18px);
+  transition: opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.js .reveal.is-in {
+  opacity: 1;
+  transform: none;
 }
 
-@keyframes tiktok-burst-once {
-  0% {
-    opacity: 0;
-    transform: translateY(8px) scale(0.96);
-  }
-  22% {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-  68% {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-  100% {
-    opacity: 0;
-    transform: translateY(-8px) scale(0.98);
-  }
+@keyframes marquee-x {
+  to { transform: translateX(-50%); }
+}
+.marquee-x {
+  animation: marquee-x var(--marquee-duration, 48s) linear infinite;
+}
+.marquee-x:hover {
+  animation-play-state: paused;
 }
 
-.tiktok-follower-burst-once {
-  animation: tiktok-burst-once 1.35s ease-out 1;
-  will-change: transform, opacity;
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.35; transform: scale(0.8); }
+}
+.pulse-dot {
+  animation: pulse-dot 1.6s ease-in-out infinite;
+}
+
+@keyframes lane-draw {
+  from { stroke-dashoffset: var(--len, 1200); }
+  to { stroke-dashoffset: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .js .reveal { opacity: 1; transform: none; transition: none; }
+  .marquee-x, .pulse-dot { animation: none; }
+}
+
+@keyframes beat-fill {
+  from { width: 0%; }
+  to { width: 100%; }
 }

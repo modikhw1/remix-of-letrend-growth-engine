@@ -14,10 +14,14 @@ export default {
     },
     extend: {
       fontFamily: {
-        sans: ["'Outfit'", "-apple-system", "BlinkMacSystemFont", "sans-serif"],
+        sans: ["'Geist'", "-apple-system", "BlinkMacSystemFont", "'Segoe UI'", "sans-serif"],
+        display: ["'Bricolage Grotesque'", "'Geist'", "-apple-system", "sans-serif"],
+        mono: ["'Geist Mono'", "ui-monospace", "SFMono-Regular", "Menlo", "monospace"],
       },
       boxShadow: {
         hard: "4px 4px 0 #1F1A14",
+        soft: "0 1px 0 rgba(25,20,16,0.04), 0 12px 32px -12px rgba(25,20,16,0.14)",
+        lift: "0 2px 0 rgba(25,20,16,0.04), 0 30px 60px -24px rgba(25,20,16,0.28)",
         "hard-sm": "2px 2px 0 #1F1A14",
       },
       colors: {
@@ -55,6 +59,11 @@ export default {
           foreground: "hsl(var(--sage-foreground))",
         },
         stone: "hsl(var(--stone))",
+        glow: { DEFAULT: "hsl(var(--glow))", soft: "hsl(var(--glow-soft))" },
+        honey: "hsl(var(--honey))",
+        espresso: { DEFAULT: "hsl(var(--espresso))", 2: "hsl(var(--espresso-2))" },
+        paper: "hsl(var(--paper))",
+        ink: { DEFAULT: "hsl(var(--foreground))", 2: "hsl(var(--ink-2))", 3: "hsl(var(--ink-3))" },
         gold: "hsl(var(--gold))",
         blush: "hsl(var(--blush))",
         mint: "hsl(var(--mint))",

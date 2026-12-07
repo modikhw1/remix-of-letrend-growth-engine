@@ -3,43 +3,30 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>LeTrend - TikTok-stöd med AI driven plattform</title>
-    <meta name="description" content="LeTrend hjälper restauranger, barer och caféer att bygga stark TikTok-närvaro med en nytänkande, AI-stödd plattform som fungerar i vardagen.">
+    <script>document.documentElement.classList.add("js");</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <meta name="theme-color" content="#F6F2EC" />
     <meta name="author" content="LeTrend" />
-    
-    
-    <meta property="og:type" content="website" />
-    <meta name="twitter:card" content="summary_large_image" />
-    
-  
-  
-  
-  <meta property="og:image" content="https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/e2040e17-3fb3-4b0e-a8dd-7e32d11bb300/id-preview-4099f609--df16d416-7056-4bfb-bb60-9290fca2692f.lovable.app-1774901565021.png">
-  <meta name="twitter:image" content="https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/e2040e17-3fb3-4b0e-a8dd-7e32d11bb300/id-preview-4099f609--df16d416-7056-4bfb-bb60-9290fca2692f.lovable.app-1774901565021.png">
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  <meta property="og:title" content="LeTrend - TikTok-stöd med AI driven plattform">
-  <meta name="twitter:title" content="LeTrend - TikTok-stöd med AI driven plattform">
-  <meta property="og:description" content="LeTrend hjälper restauranger, barer och caféer att bygga stark TikTok-närvaro med en nytänkande, AI-stödd plattform som fungerar i vardagen.">
-  <meta name="twitter:description" content="LeTrend hjälper restauranger, barer och caféer att bygga stark TikTok-närvaro med en nytänkande, AI-stödd plattform som fungerar i vardagen.">
-  <link rel="icon" type="image/x-icon" href="/favicon.ico">
-</head>
+    <!--app-head-->
+    <title>LeTrend | TikTok-marknadsföring för restauranger, kaféer och barer</title>
+    <!--/app-head-->
+  </head>
   <body>
-    <div id="root"></div>
+    <div id="root"><!--app-html--></div>
+    <script>
+      // Om servern svarat med en annan sidas förrenderade HTML: töm den innan något hinner visas.
+      (function () {
+        var r = document.getElementById("root");
+        var p = location.pathname.replace(/\/$/, "") || "/";
+        if (r.dataset.path && r.dataset.path !== p) r.innerHTML = "";
+      })();
+    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
