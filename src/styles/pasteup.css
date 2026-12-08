@@ -1,0 +1,131 @@
+/* Paste-up: startsidans klippbokslook. Allt ligger under .pg så att inget läcker till övriga sidor.
+   Bildadresserna (--pu-grain, --pu-fiber, --pu-strip-1/2) sätts på .pg i Home.tsx. */
+.pg{
+  --pu-blue:#1b3fd0;--pu-yellow:#ffd21e;--pu-paper:#f6f5f1;--pu-ink:#16130f;--pu-pink:#ff9ab5;--pu-red:#e23a26;
+  color:#fff;-webkit-font-smoothing:antialiased;overflow:hidden;min-height:100vh;
+  background:var(--pu-blue) var(--pu-grain) center top / 1080px repeat;
+}
+.pg *,.pg *::before,.pg *::after{box-sizing:border-box}
+.pg a{color:#fff}
+.pg a:hover{color:var(--pu-yellow)}
+.pg a:focus-visible{outline:3px solid #fff;outline-offset:6px}
+.pg .pu-cut>i,.pg .pu-ppr{background-image:var(--pu-fiber);background-size:128px 80px;background-blend-mode:multiply}
+.pg .pu-s1{background:var(--pu-strip-1) center / 100% 100% no-repeat}
+.pg .pu-s2{background:var(--pu-strip-2) center / 100% 100% no-repeat;will-change:filter}
+
+.pg .pu-ph{position:absolute;inset:0;background-color:#d8d2c6;background-size:cover;background-position:center}
+.pg .pu-cut{position:relative;display:inline-block;flex:none;filter:drop-shadow(0 1px .6px rgb(4 10 60/.5)) drop-shadow(0 3px 5px rgb(4 10 60/.34))}
+.pg .pu-cut>i{display:grid;place-items:center;width:100%;height:100%;font-style:normal;line-height:1;white-space:nowrap}
+.pg .pu-e0>i{clip-path:polygon(3% 5%,97% 0%,100% 94%,5% 100%)}
+.pg .pu-e1>i{clip-path:polygon(0% 4%,52% 0%,100% 6%,96% 100%,4% 95%)}
+.pg .pu-e2>i{clip-path:polygon(5% 0%,100% 4%,95% 100%,48% 97%,0% 99%)}
+.pg .pu-e3>i{clip-path:polygon(1% 7%,98% 2%,100% 58%,97% 100%,3% 94%)}
+.pg .pu-rag{clip-path:polygon(.5% 1.4%,31% 0%,68% 1.1%,99.5% .2%,100% 47%,99% 99.2%,61% 100%,27% 98.6%,.2% 99.7%,0% 52%)}
+.pg .pu-rag2{clip-path:polygon(1.2% .3%,52% .9%,98.6% 0%,100% 38%,99.2% 99.6%,44% 100%,0% 98.8%,.8% 55%)}
+.pg .pu-rag3{clip-path:polygon(0% .9%,43% 0%,99.7% 1.6%,99% 51%,100% 98.8%,57% 100%,1% 99.1%,.4% 44%)}
+.pg .pu-prt{filter:drop-shadow(0 1px 1px rgb(4 10 60/.5)) drop-shadow(0 5px 9px rgb(4 10 60/.38))}
+.pg .pu-nsh{display:inline-flex;align-items:center;will-change:filter;filter:drop-shadow(0 1px .6px rgb(4 10 60/.45)) drop-shadow(0 2px 3px rgb(4 10 60/.3))}
+.pg .pu-tape{position:absolute;width:96px;height:23px;max-width:none;opacity:.86;filter:sepia(.35) saturate(1.5) brightness(1.07) contrast(1.06) drop-shadow(0 1px 1px rgb(4 10 60/.32));pointer-events:none}
+.pg .pu-chip{position:relative;z-index:1;flex:none;margin-right:-5px;padding:4px 6px 3px 7px;background:var(--pu-ink);clip-path:polygon(4% 0,100% 6%,96% 100%,0 94%);color:#fff;font:400 15px/1 'Anton',sans-serif;letter-spacing:.03em;rotate:-5deg}
+.pg .pu-strip{padding:8px 16px 5px;font:700 15px/1 'Courier Prime',monospace;white-space:nowrap;color:var(--pu-ink)}
+.pg .pu-btn{display:inline-block;text-decoration:none;rotate:-2deg;transition:translate 160ms,rotate 160ms}
+.pg .pu-btn:hover{translate:0 -3px;rotate:-1deg}
+.pg .pu-btn .pu-cut{display:block}
+.pg .pu-btn i{display:flex;align-items:center;font:400 13px/1 'Archivo Black',sans-serif;letter-spacing:.05em;text-transform:uppercase}
+.pg .pu-mono{margin:0;font:700 17px/1.5 'Courier Prime',monospace}
+
+/* ---------- hjälten ---------- */
+.pg .pu-hero{position:relative;isolation:isolate;min-height:max(860px,min(100vh,1080px));padding-bottom:124px;overflow:hidden}
+.pg .pu-glow{position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(46% 58% at 74% 52%, rgb(120 155 255/.42), rgb(70 110 255/.12) 45%, transparent 70%),
+    radial-gradient(130% 100% at 40% 35%, transparent 45%, rgb(3 8 52/.62) 100%),
+    linear-gradient(180deg, rgb(3 8 52/.35), transparent 22%)}
+.pg .pu-nav{max-width:1320px;margin:0 auto;padding:26px 40px 22px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px;position:relative}
+.pg .pu-nav::after{content:"";position:absolute;left:40px;right:40px;bottom:0;border-bottom:1.5px dashed rgb(255 255 255/.28)}
+.pg .pu-navlink{font:700 15px/1 'Courier Prime',monospace;text-decoration:none;padding:14px 2px;color:rgb(255 255 255/.86)}
+.pg .pu-hero-grid{max-width:1320px;margin:0 auto;padding:28px 40px 0;display:grid;grid-template-columns:minmax(0,.96fr) minmax(0,1.04fr);align-items:center;gap:48px}
+.pg .pu-copy{display:flex;flex-direction:column;gap:28px;max-width:620px}
+.pg .pu-eyebrow{margin:0;display:flex;align-items:center;gap:16px;font:700 15px/1 'Courier Prime',monospace;color:rgb(255 255 255/.9);letter-spacing:.02em}
+.pg .pu-eyebrow .pu-rule{flex:1;min-width:30px;max-width:120px;border-top:1.5px solid rgb(255 255 255/.4)}
+.pg .pu-serif{font:italic 900 clamp(38px,4.3vw,60px)/1.02 'Playfair Display',serif;letter-spacing:-.02em;color:#fff;text-shadow:0 3px 18px rgb(3 8 52/.45);padding-left:4px}
+.pg .pu-uline{position:relative;white-space:nowrap;color:var(--pu-yellow)}
+.pg .pu-uline svg{position:absolute;left:-2%;right:0;bottom:-.08em;width:104%;height:.26em;overflow:visible;fill:none;stroke:var(--pu-yellow);stroke-width:6;stroke-linecap:round;stroke-dasharray:420;stroke-dashoffset:420;animation:pu-draw .9s 1.45s cubic-bezier(.6,0,.2,1) forwards}
+.pg .pu-lead{margin:0;max-width:500px;font:700 19px/1.55 'Courier Prime',monospace;color:rgb(255 255 255/.92)}
+.pg .pu-ghostlink{font:700 16px/1 'Courier Prime',monospace;text-decoration:none;padding:12px 0;border-bottom:2px dashed rgb(255 255 255/.55)}
+.pg .pu-ghostlink:hover{border-bottom-color:var(--pu-yellow)}
+.pg .pu-facts{list-style:none;margin:6px 0 0;padding:20px 0 0;border-top:1.5px solid rgb(255 255 255/.16);display:flex;flex-wrap:wrap;gap:12px 28px;font:700 14px/1 'Courier Prime',monospace;color:rgb(255 255 255/.82)}
+.pg .pu-facts li{display:flex;align-items:center;gap:9px}
+.pg .pu-facts svg{width:18px;height:18px;flex:none;fill:none;stroke:var(--pu-yellow);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+.pg .pu-stagewrap{display:grid;place-items:center;min-width:0}
+.pg .pu-stage{position:relative;width:740px;height:690px;flex:none}
+.pg .pu-layer{position:absolute;inset:0;will-change:transform;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.pg .pu-paper{position:absolute;box-shadow:0 1px 2px rgb(4 10 60/.45),0 22px 48px -10px rgb(3 8 52/.6);animation:pu-sheetin .9s cubic-bezier(.2,.8,.2,1) both}
+.pg .pu-print{position:absolute;box-shadow:0 1px 2px rgb(4 10 60/.45),0 4px 8px rgb(4 10 60/.25),0 28px 56px -14px rgb(3 8 52/.65);background-color:#f8f6f0;animation:pu-printin .9s cubic-bezier(.3,.6,.3,1) both}
+.pg .pu-print>.pu-ph{inset:11px;box-shadow:inset 0 0 0 1px rgb(22 19 15/.08)}
+.pg .pu-stick{animation:pu-stick .2s cubic-bezier(.2,.9,.3,1.2) both}
+.pg .pu-stamp{position:absolute;width:126px;padding:9px 9px 8px;background:var(--pu-paper);
+  -webkit-mask:radial-gradient(circle 4.5px at 5px 5px,#0000 96%,#000) -5px -5px/11px 11px,linear-gradient(#000 0 0) 6px 6px/calc(100% - 12px) calc(100% - 12px) no-repeat;
+  mask:radial-gradient(circle 4.5px at 5px 5px,#0000 96%,#000) -5px -5px/11px 11px,linear-gradient(#000 0 0) 6px 6px/calc(100% - 12px) calc(100% - 12px) no-repeat;
+  filter:drop-shadow(0 2px 2px rgb(4 10 60/.45)) drop-shadow(0 10px 16px rgb(4 10 60/.4));animation:pu-dropin .7s 2.15s cubic-bezier(.2,.9,.3,1.2) both}
+.pg .pu-stamp>svg{position:absolute;left:-64px;top:44px;width:150px;height:110px;rotate:-12deg;opacity:.5;fill:none;stroke:var(--pu-ink);stroke-width:2.2;z-index:2}
+.pg .pu-rise{animation:pu-rise .8s var(--d,0s) cubic-bezier(.2,.8,.2,1) both}
+.pg .pu-hl{display:flex;flex-wrap:wrap;gap:8px 18px}
+.pg .pu-hl .pu-cut{animation:pu-land .5s calc(var(--i,0) * 55ms + .25s) cubic-bezier(.2,.9,.3,1.25) both}
+.pg .pu-word{display:inline-flex;align-items:flex-end;gap:2px}
+
+.pg .pu-marquee{position:absolute;left:-2%;right:-2%;bottom:30px;rotate:-1.6deg;background:var(--pu-ink) var(--pu-fiber) 0 0/128px 80px;background-blend-mode:multiply;padding:17px 0 15px;overflow:hidden;box-shadow:0 2px 3px rgb(4 10 60/.5),0 12px 26px rgb(3 8 52/.45);clip-path:polygon(0 6%,100% 0,100% 94%,0 100%)}
+.pg .pu-track{display:flex;width:max-content;font:400 17px/1 'Archivo Black',sans-serif;letter-spacing:.14em;color:#fff;animation:pu-marq 38s linear infinite}
+.pg .pu-track span{display:inline-flex;align-items:center;gap:34px;padding-right:34px}
+.pg .pu-track svg{width:22px;height:22px;fill:none;stroke:var(--pu-yellow);stroke-width:2;stroke-linecap:round;rotate:-90deg}
+
+/* ---------- sektioner ---------- */
+.pg .pu-divider{display:flex;align-items:center;gap:10px;max-width:1240px;margin:0 auto;padding:0 32px}
+.pg .pu-divider svg{width:22px;height:22px;fill:var(--pu-blue);stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;rotate:-90deg;flex:none}
+.pg .pu-divider span{flex:1;border-top:2px dashed rgb(255 255 255/.6)}
+.pg .pu-sec{max-width:1240px;margin:0 auto;padding:90px 32px 110px;display:flex;flex-direction:column;gap:56px}
+.pg .pu-sec.pu-center{align-items:center;text-align:center}
+.pg .pu-head{display:flex;flex-direction:column;gap:20px;max-width:820px}
+.pg .pu-center .pu-head{align-items:center}
+.pg .pu-h2{margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.pg .pu-center .pu-h2{justify-content:center}
+.pg .pu-h2 .pu-cut>i{padding:9px 13px 7px;font-size:clamp(30px,4.6vw,54px)}
+.pg .pu-sub{margin:0;font:700 18px/1.55 'Courier Prime',monospace;max-width:640px}
+.pg .pu-cards{display:flex;flex-wrap:wrap;gap:48px 36px;align-items:stretch}
+.pg .pu-card{position:relative;min-width:0}
+.pg .pu-card>.pu-ppr{display:flex;flex-direction:column;gap:18px;height:100%;color:var(--pu-ink)}
+.pg .pu-card h2,.pg .pu-card h3{margin:0;font:400 23px/1.15 'Archivo Black',sans-serif;text-transform:uppercase;color:var(--pu-ink)}
+.pg .pu-card p{margin:0;font:700 16px/1.55 'Courier Prime',monospace;color:#2d2822}
+.pg .pu-deco{min-height:76px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.pg .pu-price{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.pg .pu-price b{font:400 48px/1 'Anton',sans-serif}
+.pg .pu-price span{font:700 15px/1 'Courier Prime',monospace;text-transform:uppercase}
+.pg .pu-list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px;font:700 16px/1.5 'Courier Prime',monospace;text-align:left}
+.pg .pu-list li{display:flex;gap:10px;align-items:baseline}
+.pg .pu-list li::before{content:"+";font:400 15px/1 'Anton',sans-serif}
+.pg .pu-figs{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:56px 64px;width:100%}
+.pg .pu-fig{margin:0;display:flex;flex-direction:column;align-items:center;gap:22px;max-width:100%}
+.pg .pu-fig>div{position:relative;max-width:100%}
+.pg .pu-big{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 22px}
+.pg .pu-footer{max-width:1240px;margin:0 auto;padding:28px 32px 40px;border-top:2px dashed rgb(255 255 255/.6);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 32px}
+.pg .pu-footer nav{display:flex;flex-wrap:wrap;gap:6px 26px}
+.pg .pu-footer nav a{font:700 14px/1 'Courier Prime',monospace;text-decoration:none;padding:14px 4px}
+.pg .pu-footer small{font:700 14px/1 'Courier Prime',monospace}
+
+@keyframes pu-printin{from{translate:var(--dx) var(--dy);rotate:var(--spin);scale:1.1;opacity:0}12%{opacity:1}70%{scale:1.03}}
+@keyframes pu-stick{from{opacity:0;scale:1.35}}
+@keyframes pu-land{from{opacity:0;scale:1.6;translate:0 -30px;rotate:-14deg}}
+@keyframes pu-rise{from{opacity:0;translate:0 22px}}
+@keyframes pu-sheetin{from{opacity:0;translate:0 60px;scale:.96}}
+@keyframes pu-dropin{from{opacity:0;scale:1.4;translate:0 -20px}}
+@keyframes pu-draw{to{stroke-dashoffset:0}}
+@keyframes pu-marq{to{translate:-25% 0}}
+
+@media (max-width:1440px){.pg .pu-stage{zoom:.8}}
+@media (max-width:1180px){.pg .pu-stage{zoom:.7}}
+@media (max-width:1020px){.pg .pu-hero-grid{grid-template-columns:minmax(0,1fr);padding-top:40px;gap:24px}.pg .pu-copy{max-width:none}.pg .pu-stage{zoom:.9}}
+@media (max-width:760px){.pg .pu-stage{zoom:.62}.pg .pu-nav,.pg .pu-hero-grid{padding-left:22px;padding-right:22px}.pg .pu-nav::after{left:22px;right:22px}.pg .pu-sec{padding:64px 22px 80px;gap:44px}.pg .pu-divider,.pg .pu-footer{padding-left:22px;padding-right:22px}}
+@media (max-width:620px){.pg .pu-big{zoom:.6}.pg .pu-lead{font-size:17px}}
+@media (max-width:520px){.pg .pu-stage{zoom:.46}.pg .pu-hl{zoom:.74}.pg .pu-navlink{display:none}.pg .pu-logo{zoom:.82}}
+@media (prefers-reduced-motion:reduce){.pg *,.pg *::before,.pg *::after{animation-duration:1ms!important;animation-delay:0s!important;animation-iteration-count:1!important}.pg .pu-layer{transition:none}.pg .pu-uline svg{stroke-dashoffset:0}}
